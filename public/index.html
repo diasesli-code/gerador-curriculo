@@ -283,7 +283,7 @@
             .tpl-moderno .sidebar, .tpl-moderno .main { width: 100%; }
         }
 
-       /* Regras de Impressão PDF */
+        /* Regras de Impressão PDF */
         @media print {
             * {
                 -webkit-print-color-adjust: exact !important;
@@ -328,8 +328,6 @@
                 max-height: 296mm !important;
                 margin: 0 !important;
                 overflow: hidden !important;
-                page-break-after: avoid !important;
-                break-after: avoid !important;
             }
             .tpl-moderno {
                 min-height: 296mm !important;
@@ -356,7 +354,7 @@
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Baixar PDF (R$ 1,00)
+            Baixar PDF (R$ 9,90)
         </button>
     </div>
 </header>
@@ -447,12 +445,10 @@
                 <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Intermediário)" oninput="atualizar()">
             </div>
         </div>
-        </div>
 
         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px 16px; font-size: 0.82rem; color: #065f46; line-height: 1.5;">
             <strong>✅ Pronto para enviar às empresas:</strong> Formato padrão A4 otimizado para impressão e envio por WhatsApp ou e-mail. Liberação imediata após o pagamento via Pix ou Cartão.
         </div>
-    </div>
     </div>
 
     <!-- Painel Direito: Pré-visualização A4 com Zoom Automático -->
@@ -469,7 +465,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 1,00</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 9,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -488,7 +484,7 @@
     // =========================================================================
     // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
     // =========================================================================
-    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    const MP_PUBLIC_KEY = 'SUA_PUBLIC_KEY_AQUI';
 
     let estado = {
         modelo: 'moderno',
@@ -774,7 +770,7 @@
     // Fluxo de Pagamento Mercado Pago
     function iniciarDownload() {
         if (pagamentoAprovado) {
-            window.print();
+            liberarPdf();
             return;
         }
         document.getElementById('modalPagamento').classList.add('open');
@@ -795,7 +791,7 @@
 
         brickController = await bricksBuilder.create('payment', 'paymentBrick_container', {
             initialization: {
-                amount: 1.00,
+                amount: 9.90,
                 payer: { email: document.getElementById('email').value || '' }
             },
             customization: {
@@ -868,7 +864,67 @@
     function liberarPdf() {
         pagamentoAprovado = true;
         fecharModal();
-        setTimeout(() => window.print(), 300);
+
+        const conteudoA4 = document.getElementById('folhaA4').innerHTML;
+        const corPrimaria = estado.cor || '#1e3a8a';
+        const estilos = document.querySelector('style').innerHTML;
+
+        const janelaImpressao = window.open('', '_blank', 'width=900,height=1100');
+        janelaImpressao.document.write(`
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+            <head>
+                <meta charset="UTF-8">
+                <title>Currículo - ${estado.nome || 'Profissional'}</title>
+                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+                <style>
+                    ${estilos}
+                    :root { --primary: ${corPrimaria}; }
+                    * {
+                        -webkit-print-color-adjust: exact !important;
+                        print-color-adjust: exact !important;
+                        color-adjust: exact !important;
+                    }
+                    html, body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        background: #fff !important;
+                        height: auto !important;
+                        overflow: visible !important;
+                    }
+                    .a4-page {
+                        width: 210mm !important;
+                        height: 296mm !important;
+                        min-height: 296mm !important;
+                        max-height: 296mm !important;
+                        box-shadow: none !important;
+                        margin: 0 !important;
+                        overflow: hidden !important;
+                    }
+                    .tpl-moderno {
+                        height: 296mm !important;
+                        min-height: 296mm !important;
+                    }
+                    @page {
+                        size: A4 portrait;
+                        margin: 0;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="a4-page">${conteudoA4}</div>
+                <script>
+                    window.onload = function() {
+                        setTimeout(function() {
+                            window.print();
+                            window.close();
+                        }, 400);
+                    };
+                <\/script>
+            </body>
+            </html>
+        `);
+        janelaImpressao.document.close();
     }
 
     carregarSalvo();
