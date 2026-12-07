@@ -23,7 +23,7 @@ app.post('/processar-pagamento', async (req, res) => {
         const payment = new Payment(client);
 
         const body = {
-            transaction_amount: 9.90,
+            transaction_amount: 1.00,
             description: 'Currículo Profissional PDF',
             payment_method_id: formData.payment_method_id,
             payer: {
