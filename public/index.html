@@ -12,8 +12,8 @@
     <script src="https://sdk.mercadopago.com/js/v2"></script>
     <style>
         :root {
-            --primary: #1e3a8a;
-            --primary-light: rgba(30, 58, 138, 0.08);
+            --primary: #0f172a;
+            --primary-light: rgba(15, 23, 42, 0.08);
             --bg-app: #f8fafc;
             --surface: #ffffff;
             --border: #e2e8f0;
@@ -335,7 +335,7 @@
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Baixar PDF (R$ 1,00)
+            Baixar PDF (R$ 9,90)
         </button>
     </div>
 </header>
@@ -362,12 +362,12 @@
                 <div class="form-group">
                     <label>Cor de Destaque</label>
                     <div class="color-picker">
-                        <div class="color-dot active" data-color="#1e3a8a" style="background:#1e3a8a" title="Azul Executivo" onclick="mudarCor('#1e3a8a', this)"></div>
+                        <div class="color-dot active" data-color="#ffffff" style="background:#ffffff" title="Somente Branco (Preto e Branco)" onclick="mudarCor('#ffffff', this)">🚫</div>
+                        <div class="color-dot" data-color="#1e3a8a" style="background:#1e3a8a" title="Azul Executivo" onclick="mudarCor('#1e3a8a', this)"></div>
                         <div class="color-dot" data-color="#065f46" style="background:#065f46" title="Verde Esmeralda" onclick="mudarCor('#065f46', this)"></div>
                         <div class="color-dot" data-color="#0f172a" style="background:#0f172a" title="Grafite Escuro" onclick="mudarCor('#0f172a', this)"></div>
                         <div class="color-dot" data-color="#881337" style="background:#881337" title="Bordô Clássico" onclick="mudarCor('#881337', this)"></div>
                         <div class="color-dot" data-color="#4c1d95" style="background:#4c1d95" title="Roxo Moderno" onclick="mudarCor('#4c1d95', this)"></div>
-                        <div class="color-dot" data-color="#ffffff" style="background:#ffffff" title="Somente Branco (Preto e Branco)" onclick="mudarCor('#ffffff', this)">🚫</div>
                     </div>
                 </div>
             </div>
@@ -436,7 +436,7 @@
     <!-- Painel Direito: Pré-visualização A4 com Zoom Automático -->
     <div class="preview-panel" id="previewPanel">
         <div class="a4-wrapper" id="a4Wrapper">
-            <div class="a4-page" id="folhaA4"></div>
+            <div class="a4-page no-color" id="folhaA4"></div>
         </div>
     </div>
 </div>
@@ -447,7 +447,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 1,00</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 9,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -466,11 +466,11 @@
     // =========================================================================
     // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
     // =========================================================================
-    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    const MP_PUBLIC_KEY = 'SUA_PUBLIC_KEY_AQUI';
 
     let estado = {
         modelo: 'moderno',
-        cor: '#1e3a8a',
+        cor: '#ffffff',
         foto: '',
         nome: '',
         cargo: '',
@@ -491,7 +491,7 @@
     let brickController = null;
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_pro_saas_v1');
+        const salvo = localStorage.getItem('cv_pro_saas_v2');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -539,7 +539,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        try { localStorage.setItem('cv_pro_saas_v1', JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem('cv_pro_saas_v2', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -760,7 +760,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_pro_saas_v1');
+            localStorage.removeItem('cv_pro_saas_v2');
             location.reload();
         }
     }
