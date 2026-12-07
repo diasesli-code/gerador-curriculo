@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta name="google-site-verification" content="p1a9-9P1tS7_auVH6XP1HOK_pnWiblVhjW6kgWyJsVQ" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Currículo Online em PDF A4 | CurrículoPro</title>
-    <meta name="description" content="Crie seu currículo profissional pronto para imprimir ou enviar pelo WhatsApp em minutos. Modelos moderno, clássico e minimalista em formato A4 com corretor ortográfico e adaptação por vaga.">
-    <meta name="keywords" content="gerador de currículo, fazer currículo online, currículo pdf, modelo de currículo pronto, currículo profissional, criar currículo pelo celular, currículo simples">
+    <!-- COLE SUA META TAG DE VERIFICAÇÃO DO GOOGLE SEARCH CONSOLE ABAIXO -->
+    <meta name="google-site-verification" content="p1a9-9P1tS7_auVH6XP1HOK_pnWiblVhjW6kgWyJsVQ" />
+    
+    <title>Gerador de Currículo Online e Carta de Apresentação em PDF A4 | CurrículoPro</title>
+    <meta name="description" content="Crie seu currículo profissional e carta de apresentação prontos para imprimir ou enviar pelo WhatsApp em minutos. Modelos moderno, clássico e minimalista em formato A4 com corretor ortográfico.">
+    <meta name="keywords" content="gerador de currículo, fazer currículo online, currículo pdf, carta de apresentação pronta, modelo de currículo, currículo profissional, criar currículo pelo celular">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://curriculo.jaraguahub.com.br/">
 
     <!-- Visualização ao compartilhar no WhatsApp, Facebook e LinkedIn -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CurrículoPro | Crie seu Currículo Profissional em PDF A4">
-    <meta property="og:description" content="Monte seu currículo pelo celular ou computador em poucos minutos. Modelos prontos para todas as áreas, corretor ortográfico e download imediato em PDF.">
+    <meta property="og:title" content="CurrículoPro | Crie seu Currículo e Carta de Apresentação em PDF A4">
+    <meta property="og:description" content="Monte seu currículo e carta de apresentação pelo celular ou computador em poucos minutos. Modelos prontos para todas as áreas e download imediato em PDF.">
     <meta property="og:url" content="https://curriculo.jaraguahub.com.br/">
     <meta property="og:site_name" content="CurrículoPro">
 
@@ -26,7 +28,7 @@
       "url": "https://curriculo.jaraguahub.com.br/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Gerador online de currículos profissionais em formato PDF A4 com modelos prontos por área, adaptação à vaga e corretor ortográfico.",
+      "description": "Gerador online de currículos profissionais e cartas de apresentação em formato PDF A4 com modelos prontos por área, adaptação à vaga e corretor ortográfico.",
       "offers": {
         "@type": "Offer",
         "price": "9.90",
@@ -135,6 +137,10 @@
             background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
             border: 1px solid #bfdbfe;
         }
+        .section-card.carta-card {
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+            border: 1px solid #bbf7d0;
+        }
         .section-header {
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
             font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 700;
@@ -142,6 +148,10 @@
         }
         .badge-new {
             background: #dbeafe; color: #1e40af; font-size: 0.7rem; font-weight: 700;
+            padding: 3px 8px; border-radius: 20px; text-transform: uppercase;
+        }
+        .badge-green {
+            background: #dcfce7; color: #166534; font-size: 0.7rem; font-weight: 700;
             padding: 3px 8px; border-radius: 20px; text-transform: uppercase;
         }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -207,10 +217,13 @@
             z-index: 200; display: none; border: 1px solid #334155;
         }
 
-        /* Escala Automática da Folha A4 na Tela */
+        /* Escala Automática das Folhas A4 na Tela */
         .a4-wrapper {
             transform-origin: top center;
             transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
         .a4-page {
             width: 210mm;
@@ -219,6 +232,10 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
             color: #1e293b;
             position: relative;
+        }
+        .page-break {
+            page-break-before: always;
+            break-before: page;
         }
 
         /* =========================================================
@@ -310,6 +327,30 @@
         }
 
         /* =========================================================
+           FOLHA 2: CARTA DE APRESENTAÇÃO PROFISSIONAL
+           ========================================================= */
+        .tpl-carta { padding: 48px 54px; display: flex; flex-direction: column; min-height: 296mm; }
+        .tpl-carta .carta-header {
+            border-bottom: 3px solid var(--primary); padding-bottom: 18px; margin-bottom: 32px;
+            display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+        }
+        .tpl-carta .carta-nome {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: var(--primary);
+        }
+        .tpl-carta .carta-cargo { font-size: 0.95rem; color: #475569; font-weight: 600; margin-top: 3px; }
+        .tpl-carta .carta-contatos { text-align: right; font-size: 0.82rem; color: #475569; line-height: 1.55; }
+        .tpl-carta .carta-meta { font-size: 0.9rem; color: #334155; margin-bottom: 24px; line-height: 1.6; }
+        .tpl-carta .carta-titulo {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 700;
+            color: #0f172a; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.6px;
+        }
+        .tpl-carta .carta-corpo {
+            font-size: 0.95rem; line-height: 1.75; color: #1e293b; white-space: pre-line; text-align: justify;
+        }
+        .tpl-carta .carta-assinatura { margin-top: 42px; font-size: 0.95rem; color: #0f172a; }
+        .tpl-carta .carta-linha-ass { width: 220px; border-top: 1px solid #94a3b8; margin-bottom: 6px; }
+
+        /* =========================================================
            MODO SEM COR / SOMENTE BRANCO (Economia de Tinta / P&B)
            ========================================================= */
         .a4-page.no-color .tpl-moderno .sidebar {
@@ -324,12 +365,14 @@
         .a4-page.no-color .tpl-classico .name,
         .a4-page.no-color .tpl-classico .sec-title,
         .a4-page.no-color .tpl-minimalista .role,
-        .a4-page.no-color .tpl-minimalista .sec-title {
+        .a4-page.no-color .tpl-minimalista .sec-title,
+        .a4-page.no-color .tpl-carta .carta-nome {
             color: #0f172a !important;
             border-color: #0f172a !important;
         }
         .a4-page.no-color .tpl-classico .header-box,
-        .a4-page.no-color .tpl-minimalista .top-bar { border-color: #0f172a !important; }
+        .a4-page.no-color .tpl-minimalista .top-bar,
+        .a4-page.no-color .tpl-carta .carta-header { border-color: #0f172a !important; }
         .a4-page.no-color .tpl-classico .skill-tag { border-color: #0f172a; color: #0f172a; }
 
         .cv-entry { margin-bottom: 15px; break-inside: avoid; page-break-inside: avoid; }
@@ -370,6 +413,9 @@
             .a4-page { width: 100%; min-height: auto; }
             .tpl-moderno { flex-direction: column; }
             .tpl-moderno .sidebar, .tpl-moderno .main { width: 100%; }
+            .tpl-carta { padding: 24px 20px; min-height: auto; }
+            .tpl-carta .carta-header { flex-direction: column; align-items: flex-start; }
+            .tpl-carta .carta-contatos { text-align: left; }
             .brand-text span { display: none; }
         }
     </style>
@@ -383,7 +429,7 @@
         <div class="brand-logo">CV</div>
         <div class="brand-text">
             <h1>CurrículoPro</h1>
-            <span>Gerador Profissional A4</span>
+            <span>Currículo + Carta A4</span>
         </div>
     </div>
     <div class="header-actions">
@@ -398,7 +444,7 @@
 
 <div class="mobile-tabs">
     <button class="active" onclick="trocarAbaMobile('editor', this)">✏️ Preencher Dados</button>
-    <button onclick="trocarAbaMobile('preview', this)">📄 Visualizar Currículo</button>
+    <button onclick="trocarAbaMobile('preview', this)">📄 Visualizar Folhas</button>
 </div>
 
 <div class="workspace">
@@ -546,16 +592,44 @@
             </div>
         </div>
 
+        <!-- Nova Seção: Carta de Apresentação (2ª Folha A4 Opcional) -->
+        <div class="section-card carta-card">
+            <div class="section-header">
+                <span>✉️ Carta de Apresentação (2ª Folha A4)</span>
+                <span class="badge-green">Opcional</span>
+            </div>
+            <p style="font-size: 0.8rem; color: #475569; margin-bottom: 12px; line-height: 1.45;">
+                Gere uma carta formal personalizada com seus dados para acompanhar o currículo na Gupy, LinkedIn ou e-mail para o RH. Sai junto no mesmo PDF!
+            </p>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Empresa Destinatária (Opcional)</label>
+                    <input id="cartaEmpresa" lang="pt-BR" spellcheck="true" placeholder="Ex: Empresa ABC Ltda / Equipe de RH" oninput="atualizar()">
+                </div>
+                <div class="form-group">
+                    <label>Gerar Carta Automática</label>
+                    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="gerarCartaAutomatica()">✨ Gerar Carta Pronta</button>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                    <label style="margin:0;">Texto da Carta de Apresentação</label>
+                    <a href="#" onclick="limparCarta(event)" style="font-size:0.76rem; color:#dc2626; text-decoration:none; font-weight:600;">Remover Carta</a>
+                </div>
+                <textarea id="cartaTexto" lang="pt-BR" spellcheck="true" style="min-height:130px;" placeholder="Clique em 'Gerar Carta Pronta' acima ou escreva sua mensagem de apresentação aqui. Se deixar em branco, o PDF sairá apenas com o currículo." oninput="atualizar()"></textarea>
+            </div>
+        </div>
+
         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px 16px; font-size: 0.82rem; color: #065f46; line-height: 1.5; margin-bottom: 18px;">
             <strong>✅ Pronto para enviar às empresas:</strong> Formato padrão A4 otimizado para impressão e envio por WhatsApp ou e-mail. Liberação imediata após o pagamento via Pix ou Cartão.
         </div>
 
         <!-- Seção Informativa / FAQ para SEO Orgânico no Google -->
         <div class="section-card" style="background: #f8fafc; color: #475569; font-size: 0.8rem; line-height: 1.55;">
-            <h2 style="font-size: 0.92rem; color: #0f172a; margin-bottom: 8px;">Sobre o Gerador de Currículo Online CurrículoPro</h2>
-            <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn diretamente pelo celular ou computador.</p>
+            <h2 style="font-size: 0.92rem; color: #0f172a; margin-bottom: 8px;">Sobre o Gerador de Currículo e Carta de Apresentação CurrículoPro</h2>
+            <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional e carta de apresentação em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn diretamente pelo celular ou computador.</p>
             <p style="margin-bottom: 8px;"><strong>Modelos para todas as áreas:</strong> Escolha entre layout Moderno Executivo, Clássico Corporativo ou Minimalista Clean, com opção em preto e branco para economia de tinta ou cores executivas. Inclui sugestões prontas para primeiro emprego, administrativo, logística, vendas, engenharia, saúde, tecnologia e cargos executivos.</p>
-            <p style="margin-bottom: 0;"><strong>Revisão ortográfica integrada:</strong> Utilize o corretor automático antes de baixar seu currículo em PDF para evitar erros de digitação e acentuação.</p>
+            <p style="margin-bottom: 0;"><strong>Revisão ortográfica integrada:</strong> Utilize o corretor automático antes de baixar seu currículo e carta em PDF para evitar erros de digitação e acentuação.</p>
         </div>
     </div>
 
@@ -563,6 +637,7 @@
     <div class="preview-panel" id="previewPanel">
         <div class="a4-wrapper" id="a4Wrapper">
             <div class="a4-page no-color" id="folhaA4"></div>
+            <div class="a4-page no-color page-break" id="folhaCartaA4" style="display:none;"></div>
         </div>
     </div>
 </div>
@@ -688,6 +763,11 @@
         'exercicio': 'exercício',
         'seriedade': 'seriedade',
         'profissionalismo': 'profissionalismo',
+        'apresentacao': 'apresentação',
+        'disposicao': 'disposição',
+        'colaboracao': 'colaboração',
+        'contribuicao': 'contribuição',
+        'oportunidade': 'oportunidade',
         'trabalhei a': 'trabalhei há',
         'trabalho a': 'trabalho há',
         'atuo a': 'atuo há'
@@ -724,7 +804,7 @@
     function corrigirOrtografia(exibirAviso = true) {
         let houveAlteracao = false;
 
-        const camposSimples = ['cargo', 'cidade', 'resumo', 'habilidades', 'idiomas'];
+        const camposSimples = ['cargo', 'cidade', 'resumo', 'habilidades', 'idiomas', 'cartaEmpresa', 'cartaTexto'];
         camposSimples.forEach(campo => {
             const original = estado[campo];
             const corrigido = corrigirTextoString(original);
@@ -881,6 +961,8 @@
         resumo: '',
         habilidades: '',
         idiomas: 'Português (Nativo)',
+        cartaEmpresa: '',
+        cartaTexto: '',
         experiencias: [{ cargo: '', empresa: '', periodo: '', descricao: '' }],
         formacoes: [{ curso: '', instituicao: '', periodo: '' }],
         cursos: []
@@ -889,6 +971,28 @@
     let pagamentoAprovado = false;
     let intervaloVerificacao = null;
     let brickController = null;
+
+    function gerarCartaAutomatica() {
+        const cargoAlvo = estado.cargo || 'a oportunidade profissional em aberto';
+        const empresaAlvo = estado.cartaEmpresa ? `na ${estado.cartaEmpresa}` : 'em sua equipe';
+        const resumoBase = estado.resumo || 'Possuo comprometimento, facilidade de aprendizado, organização e foco em contribuir para os resultados da empresa.';
+        const skillsBase = estado.habilidades ? `Entre minhas principais competências destacam-se: ${estado.habilidades}.` : '';
+
+        const textoGerado = `Prezados(as) recrutadores(as),\n\nVenho por meio desta apresentar minha candidatura para atuar como ${cargoAlvo} ${empresaAlvo}. Acompanho com interesse o trabalho desenvolvido pela organização e acredito que minha dedicação e experiência podem agregar valor imediato às rotinas e metas da equipe.\n\n${resumoBase} ${skillsBase}\n\nSegue anexo meu currículo detalhado para avaliação. Coloco-me à inteira disposição para uma entrevista, presencial ou online, na qual poderei apresentar melhor minhas qualificações e disponibilidade.\n\nAgradeço desde já pela atenção e oportunidade.\n\nAtenciosamente,`;
+
+        estado.cartaTexto = textoGerado;
+        document.getElementById('cartaTexto').value = textoGerado;
+        atualizar();
+        mostrarToast('✉️ Carta de Apresentação gerada na 2ª folha A4!');
+    }
+
+    function limparCarta(e) {
+        e.preventDefault();
+        estado.cartaTexto = '';
+        document.getElementById('cartaTexto').value = '';
+        atualizar();
+        mostrarToast('🗑️ Carta de Apresentação removida.');
+    }
 
     function aplicarPresetArea() {
         const key = document.getElementById('presetArea').value;
@@ -1000,7 +1104,7 @@
     }
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_pro_saas_v5');
+        const salvo = localStorage.getItem('cv_pro_saas_v6');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -1014,6 +1118,8 @@
         document.getElementById('resumo').value = estado.resumo;
         document.getElementById('habilidades').value = estado.habilidades;
         document.getElementById('idiomas').value = estado.idiomas;
+        document.getElementById('cartaEmpresa').value = estado.cartaEmpresa || '';
+        document.getElementById('cartaTexto').value = estado.cartaTexto || '';
         
         aplicarEstiloCor(estado.cor);
         document.querySelectorAll('.color-dot').forEach(d => {
@@ -1027,13 +1133,13 @@
     }
 
     function aplicarEstiloCor(cor) {
-        const folha = document.getElementById('folhaA4');
+        const folhas = [document.getElementById('folhaA4'), document.getElementById('folhaCartaA4')];
         if (cor === '#ffffff') {
             document.documentElement.style.setProperty('--primary', '#0f172a');
-            folha.classList.add('no-color');
+            folhas.forEach(f => f && f.classList.add('no-color'));
         } else {
             document.documentElement.style.setProperty('--primary', cor);
-            folha.classList.remove('no-color');
+            folhas.forEach(f => f && f.classList.remove('no-color'));
         }
     }
 
@@ -1048,7 +1154,9 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        try { localStorage.setItem('cv_pro_saas_v5', JSON.stringify(estado)); } catch(e) {}
+        estado.cartaEmpresa = document.getElementById('cartaEmpresa').value;
+        estado.cartaTexto = document.getElementById('cartaTexto').value;
+        try { localStorage.setItem('cv_pro_saas_v6', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -1151,6 +1259,7 @@
 
     function renderizarPreview() {
         const folha = document.getElementById('folhaA4');
+        const folhaCarta = document.getElementById('folhaCartaA4');
         const nomeExibir = estado.nome || 'Seu Nome Completo';
         const cargoExibir = estado.cargo || 'Seu Cargo / Objetivo Profissional';
         const fotoHtml = estado.foto ? `<img src="${estado.foto}" class="cv-photo" alt="Foto">` : '';
@@ -1240,6 +1349,42 @@
                     ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
                 </div>`;
         }
+
+        // Renderiza 2ª folha (Carta de Apresentação) se preenchida
+        if (estado.cartaTexto && estado.cartaTexto.trim()) {
+            const dataHoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+            const localData = estado.cidade ? `${estado.cidade}, ${dataHoje}` : dataHoje;
+            folhaCarta.style.display = 'block';
+            folhaCarta.innerHTML = `
+                <div class="tpl-carta">
+                    <div class="carta-header">
+                        <div>
+                            <div class="carta-nome">${nomeExibir}</div>
+                            <div class="carta-cargo">${cargoExibir}</div>
+                        </div>
+                        <div class="carta-contatos">
+                            ${estado.telefone ? `<div>${estado.telefone}</div>` : ''}
+                            ${estado.email ? `<div>${estado.email}</div>` : ''}
+                            ${estado.cidade ? `<div>${estado.cidade}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="carta-meta">
+                        <div>${localData}</div>
+                        ${estado.cartaEmpresa ? `<div style="font-weight:700; margin-top:6px;">À ${estado.cartaEmpresa}</div>` : ''}
+                    </div>
+                    <div class="carta-titulo">Carta de Apresentação — ${cargoExibir}</div>
+                    <div class="carta-corpo">${estado.cartaTexto}</div>
+                    <div class="carta-assinatura">
+                        <div class="carta-linha-ass"></div>
+                        <strong>${nomeExibir}</strong>
+                    </div>
+                </div>
+            `;
+        } else {
+            folhaCarta.style.display = 'none';
+            folhaCarta.innerHTML = '';
+        }
+
         ajustarEscalaA4();
     }
 
@@ -1247,6 +1392,7 @@
         const panel = document.getElementById('previewPanel');
         const wrapper = document.getElementById('a4Wrapper');
         const folha = document.getElementById('folhaA4');
+        const folhaCarta = document.getElementById('folhaCartaA4');
         if (window.innerWidth <= 900) {
             wrapper.style.transform = 'none';
             wrapper.style.height = 'auto';
@@ -1255,8 +1401,9 @@
         const larguraDisponivel = panel.clientWidth - 48;
         const larguraA4 = 794; // 210mm em px
         const escala = Math.min(1, larguraDisponivel / larguraA4);
+        const alturaTotal = folha.offsetHeight + (folhaCarta.style.display !== 'none' ? folhaCarta.offsetHeight + 24 : 0);
         wrapper.style.transform = `scale(${escala})`;
-        wrapper.style.height = (folha.offsetHeight * escala) + 'px';
+        wrapper.style.height = (alturaTotal * escala) + 'px';
     }
     window.addEventListener('resize', ajustarEscalaA4);
 
@@ -1269,7 +1416,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_pro_saas_v5');
+            localStorage.removeItem('cv_pro_saas_v6');
             location.reload();
         }
     }
@@ -1375,7 +1522,11 @@
         fecharModal();
 
         const folhaEl = document.getElementById('folhaA4');
+        const folhaCartaEl = document.getElementById('folhaCartaA4');
         const conteudoA4 = folhaEl.innerHTML;
+        const temCarta = folhaCartaEl.style.display !== 'none' && folhaCartaEl.innerHTML.trim() !== '';
+        const conteudoCarta = temCarta ? `<div class="a4-page page-break ${folhaEl.classList.contains('no-color') ? 'no-color' : ''}">${folhaCartaEl.innerHTML}</div>` : '';
+
         const semCor = folhaEl.classList.contains('no-color');
         const corPrimaria = semCor ? '#0f172a' : (estado.cor || '#1e3a8a');
         const estilos = document.querySelector('style').innerHTML;
@@ -1410,7 +1561,7 @@
                         box-shadow: none !important;
                         margin: 0 !important;
                     }
-                    .tpl-moderno {
+                    .tpl-moderno, .tpl-carta {
                         min-height: 296mm !important;
                         height: auto !important;
                     }
@@ -1422,6 +1573,7 @@
             </head>
             <body>
                 <div class="a4-page ${semCor ? 'no-color' : ''}">${conteudoA4}</div>
+                ${conteudoCarta}
                 <script>
                     window.onload = function() {
                         setTimeout(function() {
