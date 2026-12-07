@@ -177,16 +177,16 @@
         <div class="section-box">
             <h2>👤 Dados Pessoais</h2>
             <div class="grid-2">
-                <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João Silva" oninput="atualizar()"></div>
+                <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João da Silva" oninput="atualizar()"></div>
                 <div class="form-group"><label>Cargo Desejado</label><input id="cargo" placeholder="Ex: Analista Administrativo" oninput="atualizar()"></div>
-                <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="(11) 99999-9999" oninput="atualizar()"></div>
-                <div class="form-group"><label>E-mail</label><input id="email" placeholder="joao@email.com" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="São Paulo, SP" oninput="atualizar()"></div>
-                <div class="form-group"><label>LinkedIn / Portfólio</label><input id="linkedin" placeholder="linkedin.com/in/joaosilva" oninput="atualizar()"></div>
+                <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="Ex: (11) 99999-9999" oninput="atualizar()"></div>
+                <div class="form-group"><label>E-mail</label><input id="email" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
+                <div class="form-group"><label>LinkedIn / Portfólio</label><input id="linkedin" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
             </div>
             <div class="form-group">
                 <label>Resumo Profissional</label>
-                <textarea id="resumo" placeholder="Descreva brevemente sua experiência, objetivos e principais conquistas..." oninput="atualizar()"></textarea>
+                <textarea id="resumo" placeholder="Ex: Profissional com experiência na área administrativa, foco em organização, atendimento ao cliente e resultados..." oninput="atualizar()"></textarea>
             </div>
         </div>
 
@@ -250,21 +250,20 @@
     let estado = {
         modelo: 'moderno',
         cor: '#1e3a8a',
-        nome: 'Mariana Oliveira Santos',
-        cargo: 'Coordenadora Administrativa e Financeira',
-        telefone: '(11) 98765-4321',
-        email: 'mariana.santos@email.com',
-        cidade: 'São Paulo, SP',
-        linkedin: 'linkedin.com/in/mariana-santos',
-        resumo: 'Profissional com mais de 6 anos de experiência na área administrativa e financeira, com foco em otimização de processos, controle orçamentário, compras e liderança de equipes multidisciplinares.',
-        habilidades: 'Gestão Financeira, Excel Avançado, Negociação com Fornecedores, ERP SAP, Liderança',
-        idiomas: 'Português (Nativo), Inglês (Avançado), Espanhol (Básico)',
+        nome: '',
+        cargo: '',
+        telefone: '',
+        email: '',
+        cidade: '',
+        linkedin: '',
+        resumo: '',
+        habilidades: '',
+        idiomas: '',
         experiencias: [
-            { cargo: 'Coordenadora Administrativa', empresa: 'Grupo Horizonte Ltda', periodo: '2022 - Atual', descricao: 'Supervisão de rotinas financeiras, contas a pagar/receber e redução de 18% nos custos operacionais.' },
-            { cargo: 'Analista Administrativo Pleno', empresa: 'Comercial Paulista S.A.', periodo: '2019 - 2022', descricao: 'Controle de contratos, compras corporativas e elaboração de relatórios gerenciais mensais.' }
+            { cargo: '', empresa: '', periodo: '', descricao: '' }
         ],
         formacoes: [
-            { curso: 'Bacharelado em Administração de Empresas', instituicao: 'Universidade Presbiteriana Mackenzie', periodo: '2015 - 2018' }
+            { curso: '', instituicao: '', periodo: '' }
         ]
     };
 
@@ -273,7 +272,7 @@
     let brickController = null;
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_builder_data_v1');
+        const salvo = localStorage.getItem('cv_builder_data_v2');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -303,7 +302,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        localStorage.setItem('cv_builder_data_v1', JSON.stringify(estado));
+        localStorage.setItem('cv_builder_data_v2', JSON.stringify(estado));
         renderizarPreview();
     }
 
@@ -321,11 +320,11 @@
             <div class="item-card">
                 <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerExperiencia(${i})">Remover</button></div>
                 <div class="grid-2">
-                    <div class="form-group"><label>Cargo</label><input value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
-                    <div class="form-group"><label>Empresa</label><input value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Cargo</label><input placeholder="Ex: Auxiliar Administrativo" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Empresa</label><input placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
                 </div>
-                <div class="form-group"><label>Período</label><input value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
-                <div class="form-group"><label>Atividades</label><textarea oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
+                <div class="form-group"><label>Período</label><input placeholder="Ex: Jan/2021 - Atual" value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
+                <div class="form-group"><label>Atividades</label><textarea placeholder="Ex: Atendimento ao público, organização de planilhas e emissão de notas..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
             </div>
         `).join('');
 
@@ -333,10 +332,10 @@
         formDiv.innerHTML = estado.formacoes.map((f, i) => `
             <div class="item-card">
                 <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerFormacao(${i})">Remover</button></div>
-                <div class="form-group"><label>Curso / Grau</label><input value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
+                <div class="form-group"><label>Curso / Grau</label><input placeholder="Ex: Ensino Médio Completo ou Graduação em Administração" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
                 <div class="grid-2">
-                    <div class="form-group"><label>Instituição</label><input value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
-                    <div class="form-group"><label>Período</label><input value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Instituição</label><input placeholder="Ex: Universidade / Escola" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Período</label><input placeholder="Ex: 2019 - 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
                 </div>
             </div>
         `).join('');
@@ -361,10 +360,14 @@
 
     function renderizarPreview() {
         const folha = document.getElementById('folhaA4');
+        const nomeExibir = estado.nome || 'Seu Nome Completo';
+        const cargoExibir = estado.cargo || 'Seu Cargo / Objetivo Profissional';
+
         const skillsHtml = estado.habilidades.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
         const idiomasHtml = estado.idiomas.split(',').filter(s => s.trim()).map(s => `<div class="side-item">• ${s.trim()}</div>`).join('');
         
-        const expsHtml = estado.experiencias.map(e => `
+        const expsPreenchidas = estado.experiencias.filter(e => e.cargo || e.empresa || e.periodo || e.descricao);
+        const expsHtml = expsPreenchidas.map(e => `
             <div class="cv-entry">
                 <div class="cv-entry-head"><span>${e.cargo}</span><span>${e.periodo}</span></div>
                 <div class="cv-entry-sub">${e.empresa}</div>
@@ -372,7 +375,8 @@
             </div>
         `).join('');
 
-        const formsHtml = estado.formacoes.map(f => `
+        const formsPreenchidas = estado.formacoes.filter(f => f.curso || f.instituicao || f.periodo);
+        const formsHtml = formsPreenchidas.map(f => `
             <div class="cv-entry">
                 <div class="cv-entry-head"><span>${f.curso}</span><span>${f.periodo}</span></div>
                 <div class="cv-entry-sub">${f.instituicao}</div>
@@ -383,9 +387,9 @@
             folha.innerHTML = `
                 <div class="tpl-moderno">
                     <div class="sidebar">
-                        <div class="name">${estado.nome}</div>
-                        <div class="role">${estado.cargo}</div>
-                        <div class="side-title">Contato</div>
+                        <div class="name">${nomeExibir}</div>
+                        <div class="role">${cargoExibir}</div>
+                        ${(estado.telefone || estado.email || estado.cidade || estado.linkedin) ? '<div class="side-title">Contato</div>' : ''}
                         ${estado.telefone ? `<div class="side-item">📞 ${estado.telefone}</div>` : ''}
                         ${estado.email ? `<div class="side-item">✉️ ${estado.email}</div>` : ''}
                         ${estado.cidade ? `<div class="side-item">📍 ${estado.cidade}</div>` : ''}
@@ -404,8 +408,8 @@
             folha.innerHTML = `
                 <div class="tpl-classico">
                     <div class="header-center">
-                        <div class="name">${estado.nome}</div>
-                        <div class="role">${estado.cargo}</div>
+                        <div class="name">${nomeExibir}</div>
+                        <div class="role">${cargoExibir}</div>
                         <div class="contact-line">${contatos}</div>
                     </div>
                     ${estado.resumo ? `<div class="sec-title">Objetivo e Resumo</div><div class="cv-text">${estado.resumo}</div>` : ''}
@@ -419,8 +423,8 @@
             folha.innerHTML = `
                 <div class="tpl-minimalista">
                     <div class="top-bar">
-                        <div class="name">${estado.nome}</div>
-                        <div class="role">${estado.cargo}</div>
+                        <div class="name">${nomeExibir}</div>
+                        <div class="role">${cargoExibir}</div>
                         <div class="contact-line">${contatos}</div>
                     </div>
                     ${estado.resumo ? `<div class="sec-title">Perfil</div><div class="cv-text">${estado.resumo}</div>` : ''}
@@ -441,7 +445,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_builder_data_v1');
+            localStorage.removeItem('cv_builder_data_v2');
             location.reload();
         }
     }
