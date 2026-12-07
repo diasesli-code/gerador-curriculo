@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- COLE SUA META TAG DE VERIFICAÇÃO DO GOOGLE SEARCH CONSOLE ABAIXO -->
-    <meta name="google-site-verification" content="p1a9-9P1tS7_auVH6XP1HOK_pnWiblVhjW6kgWyJsVQ" />
+    <meta name="google-site-verification" content="COLE_SEU_CODIGO_DO_GOOGLE_AQUI" />
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825698523285344" crossorigin="anonymous"></script>
     
     <title>Gerador de Currículo Online e Carta de Apresentação em PDF A4 | CurrículoPro</title>
     <meta name="description" content="Crie seu currículo profissional e carta de apresentação prontos para imprimir ou enviar pelo WhatsApp em minutos. Modelos moderno, clássico e minimalista em formato A4 com corretor ortográfico.">
@@ -380,7 +383,7 @@
         .cv-entry-sub { font-size: 0.85rem; color: #475569; font-weight: 600; margin: 2px 0 5px; }
         .cv-text { font-size: 0.87rem; line-height: 1.55; color: #334155; white-space: pre-line; }
 
-        /* Modal Checkout Mercado Pago */
+        /* Modal Checkout Mercado Pago e Privacidade */
         .modal-overlay {
             display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(4px); z-index: 100; justify-content: center; align-items: center; padding: 16px;
@@ -437,7 +440,7 @@
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Baixar PDF (R$ 4,90)
+            Baixar PDF (R$ 9,90)
         </button>
     </div>
 </header>
@@ -592,7 +595,7 @@
             </div>
         </div>
 
-        <!-- Nova Seção: Carta de Apresentação (2ª Folha A4 Opcional) -->
+        <!-- Carta de Apresentação (2ª Folha A4 Opcional) -->
         <div class="section-card carta-card">
             <div class="section-header">
                 <span>✉️ Carta de Apresentação (2ª Folha A4)</span>
@@ -624,12 +627,17 @@
             <strong>✅ Pronto para enviar às empresas:</strong> Formato padrão A4 otimizado para impressão e envio por WhatsApp ou e-mail. Liberação imediata após o pagamento via Pix ou Cartão.
         </div>
 
-        <!-- Seção Informativa / FAQ para SEO Orgânico no Google -->
+        <!-- Seção Informativa / FAQ para SEO Orgânico e Aprovação AdSense -->
         <div class="section-card" style="background: #f8fafc; color: #475569; font-size: 0.8rem; line-height: 1.55;">
             <h2 style="font-size: 0.92rem; color: #0f172a; margin-bottom: 8px;">Sobre o Gerador de Currículo e Carta de Apresentação CurrículoPro</h2>
             <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional e carta de apresentação em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn diretamente pelo celular ou computador.</p>
             <p style="margin-bottom: 8px;"><strong>Modelos para todas as áreas:</strong> Escolha entre layout Moderno Executivo, Clássico Corporativo ou Minimalista Clean, com opção em preto e branco para economia de tinta ou cores executivas. Inclui sugestões prontas para primeiro emprego, administrativo, logística, vendas, engenharia, saúde, tecnologia e cargos executivos.</p>
             <p style="margin-bottom: 0;"><strong>Revisão ortográfica integrada:</strong> Utilize o corretor automático antes de baixar seu currículo e carta em PDF para evitar erros de digitação e acentuação.</p>
+        </div>
+
+        <!-- Rodapé Legal exigido pelo Google AdSense -->
+        <div style="text-align: center; font-size: 0.76rem; color: #64748b; padding: 6px 0 20px;">
+            <a href="#" onclick="abrirPrivacidade(event)" style="color: #475569; text-decoration: underline;">Política de Privacidade e Termos de Uso</a> • © 2026 CurrículoPro
         </div>
     </div>
 
@@ -648,7 +656,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 4,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 9,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -663,11 +671,28 @@
     </div>
 </div>
 
+<!-- Modal Política de Privacidade e Termos (Google AdSense) -->
+<div class="modal-overlay" id="modalPrivacidade">
+    <div class="modal-card" style="max-width: 560px; font-size: 0.84rem; line-height: 1.6; color: #334155;">
+        <button class="modal-close" onclick="document.getElementById('modalPrivacidade').classList.remove('open')">&times;</button>
+        <h3 style="color: #0f172a; margin-bottom: 10px; font-family: 'Plus Jakarta Sans', sans-serif;">Política de Privacidade e Termos de Uso</h3>
+        <p style="margin-bottom: 8px;"><strong>1. Privacidade e Dados Pessoais:</strong> Todas as informações preenchidas no formulário do CurrículoPro permanecem armazenadas exclusivamente no navegador do próprio usuário (LocalStorage) para facilitar a edição. Não armazenamos, vendemos ou compartilhamos currículos em bancos de dados externos.</p>
+        <p style="margin-bottom: 8px;"><strong>2. Processamento de Pagamentos:</strong> Os pagamentos para liberação do arquivo PDF em alta resolução são processados diretamente pelo ambiente criptografado do Mercado Pago.</p>
+        <p style="margin-bottom: 8px;"><strong>3. Publicidade e Cookies (Google AdSense):</strong> Utilizamos o Google AdSense para exibição de anúncios. Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base em visitas anteriores do usuário a este ou a outros websites. Você pode desativar a publicidade personalizada nas Configurações de Anúncios do Google.</p>
+        <p style="margin-bottom: 0;"><strong>4. Termos de Uso:</strong> O usuário é responsável pela veracidade das informações inseridas em seu currículo e carta de apresentação.</p>
+    </div>
+</div>
+
 <script>
     // =========================================================================
     // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
     // =========================================================================
-    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    const MP_PUBLIC_KEY = 'SUA_PUBLIC_KEY_AQUI';
+
+    function abrirPrivacidade(e) {
+        e.preventDefault();
+        document.getElementById('modalPrivacidade').classList.add('open');
+    }
 
     // Dicionário de correção ortográfica automática em Português (focado em currículos)
     const DICIONARIO_CORRECOES = {
