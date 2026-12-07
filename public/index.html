@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CurrículoPro | Crie seu Currículo Profissional em Minutos</title>
+    <title>CurrículoPro | Crie seu Currículo Profissional Adaptado à Vaga</title>
     <!-- Fontes Profissionais Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
             --text-muted: #64748b;
             --accent-green: #10b981;
             --accent-green-hover: #059669;
+            --accent-blue: #2563eb;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         body { background: var(--bg-app); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
@@ -57,6 +58,8 @@
             box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
         }
         .btn-primary:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+        .btn-blue { background: var(--accent-blue); color: #fff; padding: 9px 14px; font-size: 0.82rem; }
+        .btn-blue:hover { background: #1d4ed8; }
         .btn-ghost { background: rgba(255,255,255,0.08); color: #e2e8f0; }
         .btn-ghost:hover { background: rgba(255,255,255,0.15); color: #fff; }
         .btn-danger { background: #fee2e2; color: #dc2626; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
@@ -92,12 +95,21 @@
             padding: 18px 20px; margin-bottom: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
+        .section-card.highlight-card {
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+            border: 1px solid #bfdbfe;
+        }
         .section-header {
-            display: flex; align-items: center; gap: 8px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
             font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 700;
-            color: #0f172a; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
+            color: #0f172a; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
+        }
+        .badge-new {
+            background: #dbeafe; color: #1e40af; font-size: 0.7rem; font-weight: 700;
+            padding: 3px 8px; border-radius: 20px; text-transform: uppercase;
         }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .flex-row { display: flex; gap: 8px; align-items: center; }
         .form-group { margin-bottom: 13px; }
         label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #475569; }
         input, textarea, select {
@@ -117,6 +129,16 @@
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 10px; font-weight: 700; font-size: 0.82rem; color: #334155;
         }
+
+        /* Chips de Palavras-chave da Vaga */
+        .kw-box { margin-top: 10px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; display: none; }
+        .kw-chip {
+            display: inline-block; background: #e0e7ff; color: #1e3a8a; font-size: 0.76rem;
+            font-weight: 600; padding: 4px 9px; border-radius: 14px; margin: 3px 4px 3px 0;
+            cursor: pointer; border: 1px solid #c7d2fe; transition: 0.15s;
+        }
+        .kw-chip:hover { background: #2563eb; color: #fff; }
+        .kw-chip.added { background: #dcfce7; color: #166534; border-color: #86efac; }
 
         /* Upload de Foto */
         .photo-upload-box {
@@ -251,18 +273,9 @@
             color: #0f172a !important;
             border-right: 1.5px solid #cbd5e1;
         }
-        .a4-page.no-color .tpl-moderno .cv-photo {
-            border-color: #cbd5e1;
-        }
-        .a4-page.no-color .tpl-moderno .side-title {
-            border-bottom-color: #cbd5e1;
-            color: #0f172a;
-        }
-        .a4-page.no-color .tpl-moderno .skill-tag {
-            background: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-        }
+        .a4-page.no-color .tpl-moderno .cv-photo { border-color: #cbd5e1; }
+        .a4-page.no-color .tpl-moderno .side-title { border-bottom-color: #cbd5e1; color: #0f172a; }
+        .a4-page.no-color .tpl-moderno .skill-tag { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
         .a4-page.no-color .tpl-moderno .main-title,
         .a4-page.no-color .tpl-classico .name,
         .a4-page.no-color .tpl-classico .sec-title,
@@ -272,13 +285,8 @@
             border-color: #0f172a !important;
         }
         .a4-page.no-color .tpl-classico .header-box,
-        .a4-page.no-color .tpl-minimalista .top-bar {
-            border-color: #0f172a !important;
-        }
-        .a4-page.no-color .tpl-classico .skill-tag {
-            border-color: #0f172a;
-            color: #0f172a;
-        }
+        .a4-page.no-color .tpl-minimalista .top-bar { border-color: #0f172a !important; }
+        .a4-page.no-color .tpl-classico .skill-tag { border-color: #0f172a; color: #0f172a; }
 
         .cv-entry { margin-bottom: 15px; break-inside: avoid; page-break-inside: avoid; }
         .cv-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.94rem; color: #0f172a; }
@@ -335,7 +343,7 @@
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Baixar PDF (R$ 1,00)
+            Baixar PDF (R$ 9,90)
         </button>
     </div>
 </header>
@@ -348,8 +356,41 @@
 <div class="workspace">
     <!-- Painel Esquerdo: Formulário -->
     <div class="editor-panel active" id="editorPanel">
+        
+        <!-- Ferramenta 1: Modelos Prontos e Adaptação à Vaga -->
+        <div class="section-card highlight-card">
+            <div class="section-header">
+                <span>🎯 Adaptação Rápida para Vaga</span>
+                <span class="badge-new">Opcional</span>
+            </div>
+            
+            <div class="form-group">
+                <label>Preencher Resumo e Habilidades por Área (1 Clique)</label>
+                <div class="flex-row">
+                    <select id="presetArea">
+                        <option value="">Selecione uma área para preencher exemplo...</option>
+                        <option value="ajudante">Ajudante Geral / Logística / Estoque</option>
+                        <option value="vendas">Vendas / Atendimento ao Cliente / Caixa</option>
+                        <option value="admin">Auxiliar Administrativo / Escritório</option>
+                        <option value="limpeza">Limpeza / Conservação / Serviços Gerais</option>
+                        <option value="motorista">Motorista / Entregador</option>
+                        <option value="primeiro">Primeiro Emprego / Jovem Aprendiz</option>
+                    </select>
+                    <button class="btn btn-blue" style="white-space:nowrap;" onclick="aplicarPresetArea()">Aplicar</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Ou cole o texto do anúncio da vaga para extrair palavras-chave:</label>
+                <textarea id="textoVaga" style="min-height:64px;" placeholder="Cole aqui a descrição da vaga (ex: Buscamos profissional com experiência em organização de estoque, conferência de notas, trabalho em equipe...)"></textarea>
+                <button class="btn btn-add" style="background:#fff; border-color:#93c5fd; color:#1e40af;" onclick="extrairPalavrasVaga()">🔍 Identificar Requisitos da Vaga</button>
+                <div id="boxPalavrasVaga" class="kw-box"></div>
+            </div>
+        </div>
+
+        <!-- Design e Estilo -->
         <div class="section-card">
-            <div class="section-header">🎨 Design e Estilo</div>
+            <div class="section-header"><span>🎨 Design e Estilo</span></div>
             <div class="grid-2">
                 <div class="form-group">
                     <label>Modelo Visual</label>
@@ -373,8 +414,9 @@
             </div>
         </div>
 
+        <!-- Dados Pessoais -->
         <div class="section-card">
-            <div class="section-header">👤 Dados Pessoais</div>
+            <div class="section-header"><span>👤 Dados Pessoais</span></div>
             <div class="photo-upload-box">
                 <div class="photo-thumb" id="photoThumb">📷</div>
                 <div class="photo-controls">
@@ -398,26 +440,30 @@
             </div>
         </div>
 
+        <!-- Experiência Profissional -->
         <div class="section-card">
-            <div class="section-header">💼 Experiência Profissional</div>
+            <div class="section-header"><span>💼 Experiência Profissional</span></div>
             <div id="listaExperiencias"></div>
             <button class="btn btn-add" onclick="adicionarExperiencia()">+ Adicionar Experiência</button>
         </div>
 
+        <!-- Formação Acadêmica -->
         <div class="section-card">
-            <div class="section-header">🎓 Formação Acadêmica</div>
+            <div class="section-header"><span>🎓 Formação Acadêmica</span></div>
             <div id="listaFormacoes"></div>
             <button class="btn btn-add" onclick="adicionarFormacao()">+ Adicionar Formação</button>
         </div>
 
+        <!-- Cursos e Certificações -->
         <div class="section-card">
-            <div class="section-header">🏅 Cursos e Certificações</div>
+            <div class="section-header"><span>🏅 Cursos e Certificações</span></div>
             <div id="listaCursos"></div>
             <button class="btn btn-add" onclick="adicionarCurso()">+ Adicionar Curso</button>
         </div>
 
+        <!-- Habilidades e Idiomas -->
         <div class="section-card">
-            <div class="section-header">⚡ Habilidades e Idiomas</div>
+            <div class="section-header"><span>⚡ Habilidades e Idiomas</span></div>
             <div class="form-group">
                 <label>Habilidades (separadas por vírgula)</label>
                 <input id="habilidades" placeholder="Ex: Pacote Office, Excel Avançado, Atendimento ao Cliente, Liderança" oninput="atualizar()">
@@ -447,7 +493,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 1,00</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 9,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -466,7 +512,46 @@
     // =========================================================================
     // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
     // =========================================================================
-    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    const MP_PUBLIC_KEY = 'SUA_PUBLIC_KEY_AQUI';
+
+    const PRESETS_VAGAS = {
+        ajudante: {
+            cargo: 'Ajudante Geral / Auxiliar de Logística',
+            resumo: 'Profissional pontual, ágil e comprometido, com experiência em rotinas operacionais, carga e descarga, organização de estoque e apoio à equipe. Fácil adaptação a novos processos e foco em segurança e produtividade.',
+            habilidades: 'Organização de Estoque, Carga e Descarga, Conferência de Mercadorias, Trabalho em Equipe, Agilidade, Pontualidade',
+            atividade: 'Carga e descarga de mercadorias, separação de pedidos, organização do galpão/estoque e apoio geral nas rotinas operacionais.'
+        },
+        vendas: {
+            cargo: 'Vendedor(a) / Operador(a) de Caixa e Atendimento',
+            resumo: 'Profissional comunicativo com foco em atendimento ao cliente, vendas, organização de loja e fechamento de caixa. Facilidade para identificar necessidades dos clientes e bater metas com cordialidade.',
+            habilidades: 'Atendimento ao Cliente, Técnicas de Vendas, Operação de Caixa, Organização de Loja, Boa Comunicação, Proatividade',
+            atividade: 'Atendimento direto ao público, apresentação de produtos, organização de vitrines/prateleiras e operação de caixa.'
+        },
+        admin: {
+            cargo: 'Auxiliar Administrativo',
+            resumo: 'Profissional organizado e detalhista, com experiência em rotinas administrativas, controle de planilhas, emissão de notas fiscais, atendimento telefônico e suporte aos setores internos.',
+            habilidades: 'Pacote Office (Word e Excel), Organização de Documentos, Emissão de Notas Fiscais, Atendimento ao Cliente, Rotinas Administrativas',
+            atividade: 'Controle de planilhas, arquivamento de documentos, atendimento a fornecedores e clientes, e suporte administrativo geral.'
+        },
+        limpeza: {
+            cargo: 'Auxiliar de Limpeza / Serviços Gerais',
+            resumo: 'Profissional dedicado, discreto e responsável, com experiência em limpeza, higienização e conservação de ambientes comerciais, escritórios e áreas comuns, zelando pelo cumprimento de normas e prazos.',
+            habilidades: 'Limpeza e Conservação, Uso Correto de Produtos de Limpeza, Organização de Ambientes, Pontualidade, Comprometimento',
+            atividade: 'Limpeza e higienização de escritórios, banheiros, pátios e áreas comuns, reposição de materiais e conservação do ambiente.'
+        },
+        motorista: {
+            cargo: 'Motorista / Entregador',
+            resumo: 'Motorista responsável com direção defensiva, conhecimento de rotas urbanas e rodoviárias, conferência de notas fiscais e zelo pela integridade da carga e manutenção preventiva do veículo.',
+            habilidades: 'Direção Defensiva, Conhecimento de Rotas e GPS, Conferência de Entregas, Pontualidade, Atendimento ao Cliente',
+            atividade: 'Transporte e entrega de mercadorias conforme roteiro, conferência de notas fiscais no ato da entrega e zelo pelo veículo.'
+        },
+        primeiro: {
+            cargo: 'Jovem Aprendiz / Primeiro Emprego',
+            resumo: 'Jovem dedicado, comunicativo e com grande vontade de aprender e crescer profissionalmente. Facilidade com informática e trabalho em equipe, buscando oportunidade para contribuir com energia e responsabilidade.',
+            habilidades: 'Informática Básica, Vontade de Aprender, Trabalho em Equipe, Boa Comunicação, Pontualidade, Organização',
+            atividade: 'Apoio nas rotinas diárias do setor, atendimento, organização de arquivos e aprendizado contínuo das atividades da empresa.'
+        }
+    };
 
     let estado = {
         modelo: 'moderno',
@@ -480,7 +565,7 @@
         linkedin: '',
         resumo: '',
         habilidades: '',
-        idiomas: '',
+        idiomas: 'Português (Nativo)',
         experiencias: [{ cargo: '', empresa: '', periodo: '', descricao: '' }],
         formacoes: [{ curso: '', instituicao: '', periodo: '' }],
         cursos: []
@@ -490,8 +575,86 @@
     let intervaloVerificacao = null;
     let brickController = null;
 
+    function aplicarPresetArea() {
+        const key = document.getElementById('presetArea').value;
+        if (!key || !PRESETS_VAGAS[key]) {
+            alert('Selecione uma área na lista primeiro.');
+            return;
+        }
+        const p = PRESETS_VAGAS[key];
+        if (!estado.cargo) {
+            estado.cargo = p.cargo;
+            document.getElementById('cargo').value = p.cargo;
+        }
+        estado.resumo = p.resumo;
+        document.getElementById('resumo').value = p.resumo;
+
+        estado.habilidades = p.habilidades;
+        document.getElementById('habilidades').value = p.habilidades;
+
+        if (estado.experiencias.length > 0 && !estado.experiencias[0].descricao) {
+            estado.experiencias[0].descricao = p.atividade;
+            renderizarListasForm();
+        }
+        atualizar();
+    }
+
+    function extrairPalavrasVaga() {
+        const texto = document.getElementById('textoVaga').value.trim();
+        const box = document.getElementById('boxPalavrasVaga');
+        if (!texto) {
+            alert('Cole o texto do anúncio da vaga na caixa acima primeiro.');
+            return;
+        }
+
+        const dicionarioRequisitos = [
+            'Atendimento ao Cliente', 'Pacote Office', 'Excel', 'Word', 'Comunicação',
+            'Trabalho em Equipe', 'Organização', 'Proatividade', 'Proativo', 'Pontualidade',
+            'Liderança', 'Vendas', 'Negociação', 'Controle de Estoque', 'Carga e Descarga',
+            'Conferência de Notas', 'Nota Fiscal', 'Operação de Caixa', 'Limpeza e Conservação',
+            'Direção Defensiva', 'CNH', 'Informática', 'Rotinas Administrativas',
+            'Agilidade', 'Comprometimento', 'Resolução de Problemas', 'Foco em Resultados',
+            'Separacão de Pedidos', 'Empilhadeira', 'Logística', 'Telemarketing', 'Recepção'
+        ];
+
+        const textoLower = texto.toLowerCase();
+        const encontradas = dicionarioRequisitos.filter(req => textoLower.includes(req.toLowerCase()));
+
+        // Também captura palavras capitalizadas relevantes do texto
+        const palavrasExtras = texto.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]{4,}\b/g) || [];
+        const ignorar = ['Buscamos', 'Vaga', 'Empresa', 'Para', 'Com', 'Requisitos', 'Atividades', 'Benefícios', 'Horário', 'Salário', 'Local', 'Trabalho', 'Experiência', 'Ensino', 'Médio', 'Superior', 'Completo'];
+        palavrasExtras.forEach(p => {
+            if (!ignorar.includes(p) && !encontradas.some(e => e.toLowerCase() === p.toLowerCase()) && encontradas.length < 14) {
+                encontradas.push(p);
+            }
+        });
+
+        box.style.display = 'block';
+        if (encontradas.length === 0) {
+            box.innerHTML = '<span style="font-size:0.8rem; color:#64748b;">Nenhuma palavra-chave específica detectada. Tente colar a parte de "Requisitos" da vaga.</span>';
+            return;
+        }
+
+        box.innerHTML = `
+            <div style="font-size:0.78rem; font-weight:600; color:#334155; margin-bottom:6px;">Clique nas palavras-chave abaixo para adicionar ao seu currículo:</div>
+            <div>${encontradas.map(kw => `<span class="kw-chip" onclick="adicionarKeywordVaga('${kw}', this)">+ ${kw}</span>`).join('')}</div>
+        `;
+    }
+
+    function adicionarKeywordVaga(palavra, el) {
+        const atuais = estado.habilidades.split(',').map(s => s.trim()).filter(Boolean);
+        if (!atuais.some(a => a.toLowerCase() === palavra.toLowerCase())) {
+            atuais.push(palavra);
+            estado.habilidades = atuais.join(', ');
+            document.getElementById('habilidades').value = estado.habilidades;
+            atualizar();
+        }
+        el.classList.add('added');
+        el.textContent = '✓ ' + palavra;
+    }
+
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_pro_saas_v2');
+        const salvo = localStorage.getItem('cv_pro_saas_v3');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -539,7 +702,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        try { localStorage.setItem('cv_pro_saas_v2', JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem('cv_pro_saas_v3', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -760,7 +923,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_pro_saas_v2');
+            localStorage.removeItem('cv_pro_saas_v3');
             location.reload();
         }
     }
