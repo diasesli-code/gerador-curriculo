@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Currículo Profissional</title>
+    <!-- SDK Oficial Mercado Pago -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --bg-app: #f1f5f9;
+            --border: #cbd5e1;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg-app); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* Barra Superior */
+        header { background: #0f172a; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        header h1 { font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        
+        .btn { padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+        .btn-primary { background: #22c55e; color: #fff; }
+        .btn-primary:hover { background: #16a34a; }
+        .btn-secondary { background: #334155; color: #fff; }
+        .btn-secondary:hover { background: #475569; }
+        .btn-danger { background: #ef4444; color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+        .btn-add { background: #e2e8f0; color: #1e293b; width: 100%; margin-top: 8px; }
+        .btn-add:hover { background: #cbd5e1; }
+
+        /* Abas Mobile */
+        .mobile-tabs { display: none; background: #1e293b; }
+        .mobile-tabs button { flex: 1; padding: 12px; background: none; border: none; color: #94a3b8; font-weight: 600; cursor: pointer; }
+        .mobile-tabs button.active { color: #fff; border-bottom: 3px solid #22c55e; }
+
+        /* Layout Principal */
+        .workspace { display: flex; flex: 1; overflow: hidden; }
+        .editor-panel { width: 45%; background: #fff; border-right: 1px solid var(--border); overflow-y: auto; padding: 24px; }
+        .preview-panel { width: 55%; background: #64748b; overflow-y: auto; padding: 30px; display: flex; justify-content: center; align-items: flex-start; }
+
+        /* Formulário */
+        .section-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px; background: #f8fafc; }
+        .section-box h2 { font-size: 1rem; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
+        input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; background: #fff; }
+        textarea { resize: vertical; min-height: 75px; }
+        .item-card { background: #fff; border: 1px solid var(--border); padding: 12px; border-radius: 6px; margin-bottom: 10px; position: relative; }
+        .item-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+
+        /* Controles de Estilo */
+        .color-picker { display: flex; gap: 10px; margin-top: 6px; }
+        .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; }
+        .color-dot.active { border-color: #0f172a; transform: scale(1.1); }
+
+        /* Folha A4 */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #1e293b;
+            position: relative;
+        }
+
+        /* Modelo 1: Moderno */
+        .tpl-moderno { display: flex; min-height: 297mm; }
+        .tpl-moderno .sidebar { width: 34%; background: var(--primary); color: #fff; padding: 32px 22px; }
+        .tpl-moderno .main { width: 66%; padding: 32px 28px; }
+        .tpl-moderno .name { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+        .tpl-moderno .role { font-size: 1rem; opacity: 0.9; margin-bottom: 24px; font-weight: 500; }
+        .tpl-moderno .side-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; margin: 20px 0 10px; font-weight: 700; }
+        .tpl-moderno .side-item { font-size: 0.85rem; margin-bottom: 8px; word-break: break-word; opacity: 0.95; }
+        .tpl-moderno .skill-tag { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 4px; font-size: 0.8rem; margin: 0 5px 6px 0; }
+        .tpl-moderno .main-title { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; margin: 20px 0 12px; font-weight: 700; }
+        .tpl-moderno .main-title:first-child { margin-top: 0; }
+
+        /* Modelo 2: Clássico */
+        .tpl-classico { padding: 38px 42px; }
+        .tpl-classico .header-center { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 16px; margin-bottom: 20px; }
+        .tpl-classico .name { font-size: 1.9rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+        .tpl-classico .role { font-size: 1.05rem; color: #475569; margin: 4px 0 10px; font-weight: 600; }
+        .tpl-classico .contact-line { font-size: 0.85rem; color: #334155; }
+        .tpl-classico .sec-title { font-size: 1rem; font-weight: 700; color: var(--primary); text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 10px; }
+        .tpl-classico .skill-tag { display: inline-block; border: 1px solid var(--primary); color: var(--primary); padding: 3px 9px; border-radius: 4px; font-size: 0.82rem; margin: 0 6px 6px 0; }
+
+        /* Modelo 3: Minimalista */
+        .tpl-minimalista { padding: 40px 44px; }
+        .tpl-minimalista .top-bar { border-left: 5px solid var(--primary); padding-left: 16px; margin-bottom: 24px; }
+        .tpl-minimalista .name { font-size: 1.85rem; font-weight: 700; color: #0f172a; }
+        .tpl-minimalista .role { font-size: 1rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
+        .tpl-minimalista .contact-line { font-size: 0.84rem; color: #64748b; margin-top: 8px; }
+        .tpl-minimalista .sec-title { font-size: 0.92rem; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 1.5px; margin: 22px 0 10px; }
+        .tpl-minimalista .skill-tag { display: inline-block; background: #f1f5f9; color: #1e293b; padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; margin: 0 6px 6px 0; }
+
+        .cv-entry { margin-bottom: 14px; }
+        .cv-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; }
+        .cv-entry-sub { font-size: 0.86rem; color: #475569; font-weight: 600; margin-bottom: 4px; }
+        .cv-text { font-size: 0.88rem; line-height: 1.5; color: #334155; white-space: pre-line; }
+
+        /* Modal de Pagamento */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 100; justify-content: center; align-items: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-card { background: #fff; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #64748b; }
+        .pix-box { text-align: center; padding: 12px 0; }
+        .pix-box img { width: 210px; height: 210px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 12px auto; display: block; }
+        .pix-code-input { font-size: 0.8rem; background: #f1f5f9; margin-bottom: 10px; }
+        .status-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-top: 8px; }
+
+        @media (max-width: 900px) {
+            .mobile-tabs { display: flex; }
+            .editor-panel, .preview-panel { width: 100%; display: none; }
+            .editor-panel.active, .preview-panel.active { display: block; }
+            .preview-panel { padding: 12px; }
+            .a4-page { width: 100%; min-height: auto; }
+            .tpl-moderno { flex-direction: column; }
+            .tpl-moderno .sidebar, .tpl-moderno .main { width: 100%; }
+        }
+
+        /* Regras de Impressão PDF */
+        @media print {
+            body { background: #fff; height: auto; overflow: visible; }
+            header, .mobile-tabs, .editor-panel, .modal-overlay { display: none !important; }
+            .workspace { display: block; overflow: visible; }
+            .preview-panel { width: 100%; padding: 0; background: #fff; overflow: visible; display: block; }
+            .a4-page { box-shadow: none; width: 210mm; min-height: 297mm; margin: 0; }
+            @page { size: A4; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📄 Gerador de Currículo Pro</h1>
+    <div class="header-actions">
+        <button class="btn btn-secondary" onclick="limparDados()">Limpar</button>
+        <button class="btn btn-primary" onclick="iniciarDownload()">Baixar PDF (R$ 14,90)</button>
+    </div>
+</header>
+
+<div class="mobile-tabs">
+    <button class="active" onclick="trocarAbaMobile('editor', this)">✏️ Editar Dados</button>
+    <button onclick="trocarAbaMobile('preview', this)">👁️ Visualizar A4</button>
+</div>
+
+<div class="workspace">
+    <!-- Painel Esquerdo: Formulário -->
+    <div class="editor-panel active" id="editorPanel">
+        <div class="section-box">
+            <h2>🎨 Aparência e Modelo</h2>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Modelo do Currículo</label>
+                    <select id="modelo" onchange="atualizar()">
+                        <option value="moderno">Moderno (Barra Lateral)</option>
+                        <option value="classico">Clássico (Tradicional)</option>
+                        <option value="minimalista">Minimalista</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cor Principal</label>
+                    <div class="color-picker">
+                        <div class="color-dot active" style="background:#1e3a8a" onclick="mudarCor('#1e3a8a', this)"></div>
+                        <div class="color-dot" style="background:#065f46" onclick="mudarCor('#065f46', this)"></div>
+                        <div class="color-dot" style="background:#1e293b" onclick="mudarCor('#1e293b', this)"></div>
+                        <div class="color-dot" style="background:#7f1d1d" onclick="mudarCor('#7f1d1d', this)"></div>
+                        <div class="color-dot" style="background:#4c1d95" onclick="mudarCor('#4c1d95', this)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>👤 Dados Pessoais</h2>
+            <div class="grid-2">
+                <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João Silva" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cargo Desejado</label><input id="cargo" placeholder="Ex: Analista Administrativo" oninput="atualizar()"></div>
+                <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="(11) 99999-9999" oninput="atualizar()"></div>
+                <div class="form-group"><label>E-mail</label><input id="email" placeholder="joao@email.com" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="São Paulo, SP" oninput="atualizar()"></div>
+                <div class="form-group"><label>LinkedIn / Portfólio</label><input id="linkedin" placeholder="linkedin.com/in/joaosilva" oninput="atualizar()"></div>
+            </div>
+            <div class="form-group">
+                <label>Resumo Profissional</label>
+                <textarea id="resumo" placeholder="Descreva brevemente sua experiência, objetivos e principais conquistas..." oninput="atualizar()"></textarea>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>💼 Experiência Profissional</h2>
+            <div id="listaExperiencias"></div>
+            <button class="btn btn-add" onclick="adicionarExperiencia()">+ Adicionar Experiência</button>
+        </div>
+
+        <div class="section-box">
+            <h2>🎓 Formação Acadêmica</h2>
+            <div id="listaFormacoes"></div>
+            <button class="btn btn-add" onclick="adicionarFormacao()">+ Adicionar Formação</button>
+        </div>
+
+        <div class="section-box">
+            <h2>⚡ Habilidades e Idiomas</h2>
+            <div class="form-group">
+                <label>Habilidades (separadas por vírgula)</label>
+                <input id="habilidades" placeholder="Ex: Excel Avançado, Gestão de Equipes, Atendimento ao Cliente" oninput="atualizar()">
+            </div>
+            <div class="form-group">
+                <label>Idiomas (separados por vírgula)</label>
+                <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Intermediário)" oninput="atualizar()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel Direito: Pré-visualização A4 -->
+    <div class="preview-panel" id="previewPanel">
+        <div class="a4-page" id="folhaA4"></div>
+    </div>
+</div>
+
+<!-- Modal Checkout Mercado Pago -->
+<div class="modal-overlay" id="modalPagamento">
+    <div class="modal-card">
+        <button class="modal-close" onclick="fecharModal()">&times;</button>
+        <h3 style="margin-bottom: 6px; color: #0f172a;">Liberar Download em PDF</h3>
+        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 16px;">Pagamento único de <strong>R$ 14,90</strong> via Pix (liberação imediata) ou Cartão de Crédito.</p>
+        
+        <div id="paymentBrick_container"></div>
+        
+        <div id="areaPix" class="pix-box" style="display:none;">
+            <p style="font-weight: 600; color: #0f172a;">Escaneie o QR Code com o app do seu banco:</p>
+            <img id="pixQrImg" src="" alt="QR Code Pix">
+            <label style="text-align:left;">Ou copie o código Pix Copia e Cola:</label>
+            <input id="pixCopiaCola" class="pix-code-input" readonly>
+            <button class="btn btn-secondary" style="width:100%;" onclick="copiarPix()">Copiar Código Pix</button>
+            <div><span class="status-badge">⏳ Aguardando confirmação do pagamento...</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========================================================================
+    // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
+    // =========================================================================
+    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+
+    let estado = {
+        modelo: 'moderno',
+        cor: '#1e3a8a',
+        nome: 'Mariana Oliveira Santos',
+        cargo: 'Coordenadora Administrativa e Financeira',
+        telefone: '(11) 98765-4321',
+        email: 'mariana.santos@email.com',
+        cidade: 'São Paulo, SP',
+        linkedin: 'linkedin.com/in/mariana-santos',
+        resumo: 'Profissional com mais de 6 anos de experiência na área administrativa e financeira, com foco em otimização de processos, controle orçamentário, compras e liderança de equipes multidisciplinares.',
+        habilidades: 'Gestão Financeira, Excel Avançado, Negociação com Fornecedores, ERP SAP, Liderança',
+        idiomas: 'Português (Nativo), Inglês (Avançado), Espanhol (Básico)',
+        experiencias: [
+            { cargo: 'Coordenadora Administrativa', empresa: 'Grupo Horizonte Ltda', periodo: '2022 - Atual', descricao: 'Supervisão de rotinas financeiras, contas a pagar/receber e redução de 18% nos custos operacionais.' },
+            { cargo: 'Analista Administrativo Pleno', empresa: 'Comercial Paulista S.A.', periodo: '2019 - 2022', descricao: 'Controle de contratos, compras corporativas e elaboração de relatórios gerenciais mensais.' }
+        ],
+        formacoes: [
+            { curso: 'Bacharelado em Administração de Empresas', instituicao: 'Universidade Presbiteriana Mackenzie', periodo: '2015 - 2018' }
+        ]
+    };
+
+    let pagamentoAprovado = false;
+    let intervaloVerificacao = null;
+    let brickController = null;
+
+    function carregarSalvo() {
+        const salvo = localStorage.getItem('cv_builder_data_v1');
+        if (salvo) {
+            try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
+        }
+        document.getElementById('modelo').value = estado.modelo;
+        document.getElementById('nome').value = estado.nome;
+        document.getElementById('cargo').value = estado.cargo;
+        document.getElementById('telefone').value = estado.telefone;
+        document.getElementById('email').value = estado.email;
+        document.getElementById('cidade').value = estado.cidade;
+        document.getElementById('linkedin').value = estado.linkedin;
+        document.getElementById('resumo').value = estado.resumo;
+        document.getElementById('habilidades').value = estado.habilidades;
+        document.getElementById('idiomas').value = estado.idiomas;
+        document.documentElement.style.setProperty('--primary', estado.cor);
+        renderizarListasForm();
+        renderizarPreview();
+    }
+
+    function atualizar() {
+        estado.modelo = document.getElementById('modelo').value;
+        estado.nome = document.getElementById('nome').value;
+        estado.cargo = document.getElementById('cargo').value;
+        estado.telefone = document.getElementById('telefone').value;
+        estado.email = document.getElementById('email').value;
+        estado.cidade = document.getElementById('cidade').value;
+        estado.linkedin = document.getElementById('linkedin').value;
+        estado.resumo = document.getElementById('resumo').value;
+        estado.habilidades = document.getElementById('habilidades').value;
+        estado.idiomas = document.getElementById('idiomas').value;
+        localStorage.setItem('cv_builder_data_v1', JSON.stringify(estado));
+        renderizarPreview();
+    }
+
+    function mudarCor(cor, el) {
+        estado.cor = cor;
+        document.documentElement.style.setProperty('--primary', cor);
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        el.classList.add('active');
+        atualizar();
+    }
+
+    function renderizarListasForm() {
+        const expDiv = document.getElementById('listaExperiencias');
+        expDiv.innerHTML = estado.experiencias.map((exp, i) => `
+            <div class="item-card">
+                <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerExperiencia(${i})">Remover</button></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Cargo</label><input value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Empresa</label><input value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
+                </div>
+                <div class="form-group"><label>Período</label><input value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
+                <div class="form-group"><label>Atividades</label><textarea oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
+            </div>
+        `).join('');
+
+        const formDiv = document.getElementById('listaFormacoes');
+        formDiv.innerHTML = estado.formacoes.map((f, i) => `
+            <div class="item-card">
+                <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerFormacao(${i})">Remover</button></div>
+                <div class="form-group"><label>Curso / Grau</label><input value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
+                <div class="grid-2">
+                    <div class="form-group"><label>Instituição</label><input value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Período</label><input value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function adicionarExperiencia() {
+        estado.experiencias.push({ cargo: '', empresa: '', periodo: '', descricao: '' });
+        renderizarListasForm(); atualizar();
+    }
+    function removerExperiencia(i) {
+        estado.experiencias.splice(i, 1);
+        renderizarListasForm(); atualizar();
+    }
+    function adicionarFormacao() {
+        estado.formacoes.push({ curso: '', instituicao: '', periodo: '' });
+        renderizarListasForm(); atualizar();
+    }
+    function removerFormacao(i) {
+        estado.formacoes.splice(i, 1);
+        renderizarListasForm(); atualizar();
+    }
+
+    function renderizarPreview() {
+        const folha = document.getElementById('folhaA4');
+        const skillsHtml = estado.habilidades.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
+        const idiomasHtml = estado.idiomas.split(',').filter(s => s.trim()).map(s => `<div class="side-item">• ${s.trim()}</div>`).join('');
+        
+        const expsHtml = estado.experiencias.map(e => `
+            <div class="cv-entry">
+                <div class="cv-entry-head"><span>${e.cargo}</span><span>${e.periodo}</span></div>
+                <div class="cv-entry-sub">${e.empresa}</div>
+                <div class="cv-text">${e.descricao}</div>
+            </div>
+        `).join('');
+
+        const formsHtml = estado.formacoes.map(f => `
+            <div class="cv-entry">
+                <div class="cv-entry-head"><span>${f.curso}</span><span>${f.periodo}</span></div>
+                <div class="cv-entry-sub">${f.instituicao}</div>
+            </div>
+        `).join('');
+
+        if (estado.modelo === 'moderno') {
+            folha.innerHTML = `
+                <div class="tpl-moderno">
+                    <div class="sidebar">
+                        <div class="name">${estado.nome}</div>
+                        <div class="role">${estado.cargo}</div>
+                        <div class="side-title">Contato</div>
+                        ${estado.telefone ? `<div class="side-item">📞 ${estado.telefone}</div>` : ''}
+                        ${estado.email ? `<div class="side-item">✉️ ${estado.email}</div>` : ''}
+                        ${estado.cidade ? `<div class="side-item">📍 ${estado.cidade}</div>` : ''}
+                        ${estado.linkedin ? `<div class="side-item">🔗 ${estado.linkedin}</div>` : ''}
+                        ${skillsHtml ? `<div class="side-title">Habilidades</div><div>${skillsHtml}</div>` : ''}
+                        ${idiomasHtml ? `<div class="side-title">Idiomas</div>${idiomasHtml}` : ''}
+                    </div>
+                    <div class="main">
+                        ${estado.resumo ? `<div class="main-title">Resumo Profissional</div><div class="cv-text">${estado.resumo}</div>` : ''}
+                        ${expsHtml ? `<div class="main-title">Experiência Profissional</div>${expsHtml}` : ''}
+                        ${formsHtml ? `<div class="main-title">Formação Acadêmica</div>${formsHtml}` : ''}
+                    </div>
+                </div>`;
+        } else if (estado.modelo === 'classico') {
+            const contatos = [estado.cidade, estado.telefone, estado.email, estado.linkedin].filter(Boolean).join(' • ');
+            folha.innerHTML = `
+                <div class="tpl-classico">
+                    <div class="header-center">
+                        <div class="name">${estado.nome}</div>
+                        <div class="role">${estado.cargo}</div>
+                        <div class="contact-line">${contatos}</div>
+                    </div>
+                    ${estado.resumo ? `<div class="sec-title">Objetivo e Resumo</div><div class="cv-text">${estado.resumo}</div>` : ''}
+                    ${expsHtml ? `<div class="sec-title">Experiência Profissional</div>${expsHtml}` : ''}
+                    ${formsHtml ? `<div class="sec-title">Formação Acadêmica</div>${formsHtml}` : ''}
+                    ${skillsHtml ? `<div class="sec-title">Habilidades</div><div>${skillsHtml}</div>` : ''}
+                    ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
+                </div>`;
+        } else {
+            const contatos = [estado.telefone, estado.email, estado.cidade, estado.linkedin].filter(Boolean).join('  |  ');
+            folha.innerHTML = `
+                <div class="tpl-minimalista">
+                    <div class="top-bar">
+                        <div class="name">${estado.nome}</div>
+                        <div class="role">${estado.cargo}</div>
+                        <div class="contact-line">${contatos}</div>
+                    </div>
+                    ${estado.resumo ? `<div class="sec-title">Perfil</div><div class="cv-text">${estado.resumo}</div>` : ''}
+                    ${expsHtml ? `<div class="sec-title">Experiência</div>${expsHtml}` : ''}
+                    ${formsHtml ? `<div class="sec-title">Educação</div>${formsHtml}` : ''}
+                    ${skillsHtml ? `<div class="sec-title">Competências</div><div>${skillsHtml}</div>` : ''}
+                    ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
+                </div>`;
+        }
+    }
+
+    function trocarAbaMobile(aba, btn) {
+        document.querySelectorAll('.mobile-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('editorPanel').classList.toggle('active', aba === 'editor');
+        document.getElementById('previewPanel').classList.toggle('active', aba === 'preview');
+    }
+
+    function limparDados() {
+        if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
+            localStorage.removeItem('cv_builder_data_v1');
+            location.reload();
+        }
+    }
+
+    // Fluxo de Pagamento Mercado Pago
+    function iniciarDownload() {
+        if (pagamentoAprovado) {
+            window.print();
+            return;
+        }
+        document.getElementById('modalPagamento').classList.add('open');
+        document.getElementById('areaPix').style.display = 'none';
+        document.getElementById('paymentBrick_container').style.display = 'block';
+        inicializarBrick();
+    }
+
+    function fecharModal() {
+        document.getElementById('modalPagamento').classList.remove('open');
+        if (intervaloVerificacao) clearInterval(intervaloVerificacao);
+    }
+
+    async function inicializarBrick() {
+        if (brickController) return;
+        const mp = new MercadoPago(MP_PUBLIC_KEY, { locale: 'pt-BR' });
+        const bricksBuilder = mp.bricks();
+
+        brickController = await bricksBuilder.create('payment', 'paymentBrick_container', {
+            initialization: {
+                amount: 14.90,
+                payer: { email: document.getElementById('email').value || '' }
+            },
+            customization: {
+                paymentMethods: {
+                    bankTransfer: 'all',
+                    creditCard: 'all',
+                    maxInstallments: 3
+                }
+            },
+            callbacks: {
+                onReady: () => {},
+                onSubmit: ({ formData }) => {
+                    return new Promise((resolve, reject) => {
+                        fetch('/processar-pagamento', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ formData })
+                        })
+                        .then(res => res.json())
+                        .then(dados => {
+                            if (dados.error) {
+                                alert('Não foi possível processar o pagamento. Verifique os dados e tente novamente.');
+                                reject();
+                                return;
+                            }
+                            resolve();
+                            if (dados.status === 'approved') {
+                                liberarPdf();
+                            } else if (dados.qr_code_base64) {
+                                exibirQrCodePix(dados.qr_code_base64, dados.qr_code, dados.id);
+                            }
+                        })
+                        .catch(() => {
+                            alert('Erro de comunicação com o servidor.');
+                            reject();
+                        });
+                    });
+                },
+                onError: (error) => console.error(error)
+            }
+        });
+    }
+
+    function exibirQrCodePix(base64, copiaCola, paymentId) {
+        document.getElementById('paymentBrick_container').style.display = 'none';
+        document.getElementById('areaPix').style.display = 'block';
+        document.getElementById('pixQrImg').src = 'data:image/png;base64,' + base64;
+        document.getElementById('pixCopiaCola').value = copiaCola;
+
+        if (intervaloVerificacao) clearInterval(intervaloVerificacao);
+        intervaloVerificacao = setInterval(async () => {
+            try {
+                const res = await fetch('/verificar-pagamento/' + paymentId);
+                const data = await res.json();
+                if (data.aprovado) {
+                    clearInterval(intervaloVerificacao);
+                    liberarPdf();
+                }
+            } catch (e) {}
+        }, 3000);
+    }
+
+    function copiarPix() {
+        const input = document.getElementById('pixCopiaCola');
+        input.select();
+        document.execCommand('copy');
+        alert('Código Pix copiado!');
+    }
+
+    function liberarPdf() {
+        pagamentoAprovado = true;
+        fecharModal();
+        setTimeout(() => window.print(), 300);
+    }
+
+    carregarSalvo();
+</script>
+</body>
+</html>
