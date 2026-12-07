@@ -3,119 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Currículo Profissional</title>
+    <title>CurrículoPro | Crie seu Currículo Profissional em Minutos</title>
+    <!-- Fontes Profissionais Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- SDK Oficial Mercado Pago -->
     <script src="https://sdk.mercadopago.com/js/v2"></script>
     <style>
         :root {
             --primary: #1e3a8a;
-            --bg-app: #f1f5f9;
-            --border: #cbd5e1;
-            --text: #1e293b;
+            --primary-light: rgba(30, 58, 138, 0.08);
+            --bg-app: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg-app); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background: var(--bg-app); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         
-        /* Barra Superior */
-        header { background: #0f172a; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-        header h1 { font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        /* Barra Superior SaaS */
+        header {
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            z-index: 20;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo {
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            width: 34px; height: 34px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;
+        }
+        .brand-text h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.3px; }
+        .brand-text span { font-size: 0.75rem; color: #94a3b8; display: block; }
+        
         .header-actions { display: flex; gap: 10px; align-items: center; }
-        
-        .btn { padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
-        .btn-primary { background: #22c55e; color: #fff; }
-        .btn-primary:hover { background: #16a34a; }
-        .btn-secondary { background: #334155; color: #fff; }
-        .btn-secondary:hover { background: #475569; }
-        .btn-danger { background: #ef4444; color: #fff; padding: 5px 10px; font-size: 0.8rem; }
-        .btn-add { background: #e2e8f0; color: #1e293b; width: 100%; margin-top: 8px; }
-        .btn-add:hover { background: #cbd5e1; }
+        .btn {
+            padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; font-size: 0.88rem; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn-primary {
+            background: var(--accent-green); color: #fff;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+        }
+        .btn-primary:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+        .btn-ghost { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+        .btn-ghost:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .btn-danger { background: #fee2e2; color: #dc2626; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
+        .btn-danger:hover { background: #fecaca; }
+        .btn-add {
+            background: #f1f5f9; color: #334155; width: 100%; justify-content: center;
+            border: 1px dashed #cbd5e1; margin-top: 6px; padding: 10px;
+        }
+        .btn-add:hover { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
 
         /* Abas Mobile */
-        .mobile-tabs { display: none; background: #1e293b; }
-        .mobile-tabs button { flex: 1; padding: 12px; background: none; border: none; color: #94a3b8; font-weight: 600; cursor: pointer; }
-        .mobile-tabs button.active { color: #fff; border-bottom: 3px solid #22c55e; }
+        .mobile-tabs { display: none; background: #1e293b; border-bottom: 1px solid #334155; }
+        .mobile-tabs button { flex: 1; padding: 12px; background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+        .mobile-tabs button.active { color: #fff; border-bottom: 3px solid var(--accent-green); background: rgba(255,255,255,0.04); }
 
-        /* Layout Principal */
+        /* Workspace Principal */
         .workspace { display: flex; flex: 1; overflow: hidden; }
-        .editor-panel { width: 45%; background: #fff; border-right: 1px solid var(--border); overflow-y: auto; padding: 24px; }
-        .preview-panel { width: 55%; background: #64748b; overflow-y: auto; padding: 30px; display: flex; justify-content: center; align-items: flex-start; }
+        .editor-panel {
+            width: 46%; background: var(--surface); border-right: 1px solid var(--border);
+            overflow-y: auto; padding: 24px 28px;
+        }
+        .preview-panel {
+            width: 54%; background: #475569;
+            background-image: radial-gradient(#64748b 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-y: auto; padding: 28px 20px;
+            display: flex; flex-direction: column; align-items: center;
+        }
 
-        /* Formulário */
-        .section-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px; background: #f8fafc; }
-        .section-box h2 { font-size: 1rem; margin-bottom: 14px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+        /* Cartões do Formulário */
+        .section-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 18px 20px; margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .section-header {
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 700;
+            color: #0f172a; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
+        }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
-        input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; background: #fff; }
-        textarea { resize: vertical; min-height: 75px; }
-        .item-card { background: #fff; border: 1px solid var(--border); padding: 12px; border-radius: 6px; margin-bottom: 10px; position: relative; }
-        .item-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; }
+        .form-group { margin-bottom: 13px; }
+        label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: #475569; }
+        input, textarea, select {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-size: 0.88rem; color: #0f172a; background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+        textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+        
+        .item-card {
+            background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px;
+            border-radius: 10px; margin-bottom: 12px;
+        }
+        .item-card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px; font-weight: 700; font-size: 0.82rem; color: #334155;
+        }
 
-        /* Controles de Estilo */
-        .color-picker { display: flex; gap: 10px; margin-top: 6px; }
-        .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; }
-        .color-dot.active { border-color: #0f172a; transform: scale(1.1); }
+        /* Upload de Foto */
+        .photo-upload-box {
+            display: flex; align-items: center; gap: 14px; background: #f8fafc;
+            padding: 12px; border-radius: 10px; border: 1px dashed #cbd5e1; margin-bottom: 14px;
+        }
+        .photo-thumb {
+            width: 54px; height: 54px; border-radius: 50%; background: #e2e8f0;
+            object-fit: cover; display: flex; align-items: center; justify-content: center;
+            color: #64748b; font-size: 1.3rem; flex-shrink: 0; overflow: hidden;
+        }
+        .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-controls { flex: 1; }
+        .photo-controls p { font-size: 0.78rem; color: #64748b; margin-top: 3px; }
 
-        /* Folha A4 */
+        /* Seletor de Cores */
+        .color-picker { display: flex; gap: 10px; margin-top: 6px; align-items: center; }
+        .color-dot {
+            width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+            border: 3px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.15s;
+        }
+        .color-dot.active { transform: scale(1.15); box-shadow: 0 0 0 2px #0f172a; }
+
+        /* Escala Automática da Folha A4 na Tela */
+        .a4-wrapper {
+            transform-origin: top center;
+            transition: transform 0.2s ease;
+        }
         .a4-page {
             width: 210mm;
             min-height: 297mm;
             background: #fff;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
             color: #1e293b;
             position: relative;
+            overflow: hidden;
         }
 
-        /* Modelo 1: Moderno */
+        /* =========================================================
+           MODELO 1: MODERNO EXECUTIVO (Barra Lateral + Foto)
+           ========================================================= */
         .tpl-moderno { display: flex; min-height: 297mm; }
-        .tpl-moderno .sidebar { width: 34%; background: var(--primary); color: #fff; padding: 32px 22px; }
-        .tpl-moderno .main { width: 66%; padding: 32px 28px; }
-        .tpl-moderno .name { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
-        .tpl-moderno .role { font-size: 1rem; opacity: 0.9; margin-bottom: 24px; font-weight: 500; }
-        .tpl-moderno .side-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; margin: 20px 0 10px; font-weight: 700; }
-        .tpl-moderno .side-item { font-size: 0.85rem; margin-bottom: 8px; word-break: break-word; opacity: 0.95; }
-        .tpl-moderno .skill-tag { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 4px; font-size: 0.8rem; margin: 0 5px 6px 0; }
-        .tpl-moderno .main-title { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; margin: 20px 0 12px; font-weight: 700; }
+        .tpl-moderno .sidebar {
+            width: 34%; background: var(--primary); color: #fff;
+            padding: 36px 24px; display: flex; flex-direction: column;
+        }
+        .tpl-moderno .cv-photo {
+            width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.35); margin: 0 auto 20px; display: block;
+        }
+        .tpl-moderno .main { width: 66%; padding: 38px 34px; }
+        .tpl-moderno .name {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem;
+            font-weight: 800; line-height: 1.18; margin-bottom: 6px; letter-spacing: -0.4px;
+        }
+        .tpl-moderno .role { font-size: 0.96rem; opacity: 0.9; margin-bottom: 22px; font-weight: 500; }
+        .tpl-moderno .side-title {
+            font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.4px;
+            border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 6px;
+            margin: 22px 0 12px; font-weight: 700;
+        }
+        .tpl-moderno .side-item { font-size: 0.83rem; margin-bottom: 9px; word-break: break-word; opacity: 0.95; line-height: 1.4; }
+        .tpl-moderno .skill-tag {
+            display: inline-block; background: rgba(255,255,255,0.16);
+            padding: 4px 10px; border-radius: 5px; font-size: 0.78rem; margin: 0 5px 6px 0; font-weight: 500;
+        }
+        .tpl-moderno .main-title {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; text-transform: uppercase;
+            letter-spacing: 1.2px; color: var(--primary); border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px; margin: 22px 0 14px; font-weight: 700;
+        }
         .tpl-moderno .main-title:first-child { margin-top: 0; }
 
-        /* Modelo 2: Clássico */
-        .tpl-classico { padding: 38px 42px; }
-        .tpl-classico .header-center { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 16px; margin-bottom: 20px; }
-        .tpl-classico .name { font-size: 1.9rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
-        .tpl-classico .role { font-size: 1.05rem; color: #475569; margin: 4px 0 10px; font-weight: 600; }
-        .tpl-classico .contact-line { font-size: 0.85rem; color: #334155; }
-        .tpl-classico .sec-title { font-size: 1rem; font-weight: 700; color: var(--primary); text-transform: uppercase; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 10px; }
-        .tpl-classico .skill-tag { display: inline-block; border: 1px solid var(--primary); color: var(--primary); padding: 3px 9px; border-radius: 4px; font-size: 0.82rem; margin: 0 6px 6px 0; }
+        /* =========================================================
+           MODELO 2: CLÁSSICO CORPORATIVO (Tipografia Editorial)
+           ========================================================= */
+        .tpl-classico { padding: 42px 46px; }
+        .tpl-classico .header-box {
+            display: flex; align-items: center; gap: 22px;
+            border-bottom: 2px solid var(--primary); padding-bottom: 20px; margin-bottom: 22px;
+        }
+        .tpl-classico .header-box.centered { flex-direction: column; text-align: center; }
+        .tpl-classico .cv-photo {
+            width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--primary); flex-shrink: 0;
+        }
+        .tpl-classico .name {
+            font-family: 'Lora', Georgia, serif; font-size: 1.95rem;
+            font-weight: 700; color: var(--primary); letter-spacing: 0.3px;
+        }
+        .tpl-classico .role { font-size: 1.02rem; color: #334155; margin: 4px 0 8px; font-weight: 600; }
+        .tpl-classico .contact-line { font-size: 0.84rem; color: #475569; line-height: 1.5; }
+        .tpl-classico .sec-title {
+            font-family: 'Lora', Georgia, serif; font-size: 1.05rem; font-weight: 700;
+            color: var(--primary); border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 4px; margin: 20px 0 12px;
+        }
+        .tpl-classico .skill-tag {
+            display: inline-block; border: 1px solid var(--primary); color: var(--primary);
+            padding: 3px 10px; border-radius: 4px; font-size: 0.8rem; margin: 0 6px 6px 0; font-weight: 500;
+        }
 
-        /* Modelo 3: Minimalista */
-        .tpl-minimalista { padding: 40px 44px; }
-        .tpl-minimalista .top-bar { border-left: 5px solid var(--primary); padding-left: 16px; margin-bottom: 24px; }
-        .tpl-minimalista .name { font-size: 1.85rem; font-weight: 700; color: #0f172a; }
-        .tpl-minimalista .role { font-size: 1rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
-        .tpl-minimalista .contact-line { font-size: 0.84rem; color: #64748b; margin-top: 8px; }
-        .tpl-minimalista .sec-title { font-size: 0.92rem; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 1.5px; margin: 22px 0 10px; }
-        .tpl-minimalista .skill-tag { display: inline-block; background: #f1f5f9; color: #1e293b; padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; margin: 0 6px 6px 0; }
+        /* =========================================================
+           MODELO 3: MINIMALISTA TECH / CLEAN
+           ========================================================= */
+        .tpl-minimalista { padding: 44px 48px; }
+        .tpl-minimalista .top-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 20px;
+            border-left: 5px solid var(--primary); padding-left: 18px; margin-bottom: 26px;
+        }
+        .tpl-minimalista .cv-photo { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+        .tpl-minimalista .name {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem;
+            font-weight: 800; color: #0f172a; letter-spacing: -0.5px;
+        }
+        .tpl-minimalista .role { font-size: 1.02rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
+        .tpl-minimalista .contact-line { font-size: 0.83rem; color: #64748b; margin-top: 8px; }
+        .tpl-minimalista .sec-title {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
+            color: var(--primary); text-transform: uppercase; letter-spacing: 1.6px; margin: 24px 0 12px;
+        }
+        .tpl-minimalista .skill-tag {
+            display: inline-block; background: #f1f5f9; color: #0f172a;
+            padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; margin: 0 6px 6px 0; font-weight: 500;
+        }
 
-        .cv-entry { margin-bottom: 14px; }
-        .cv-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; }
-        .cv-entry-sub { font-size: 0.86rem; color: #475569; font-weight: 600; margin-bottom: 4px; }
-        .cv-text { font-size: 0.88rem; line-height: 1.5; color: #334155; white-space: pre-line; }
+        .cv-entry { margin-bottom: 15px; }
+        .cv-entry-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.94rem; color: #0f172a; }
+        .cv-entry-sub { font-size: 0.85rem; color: #475569; font-weight: 600; margin: 2px 0 5px; }
+        .cv-text { font-size: 0.87rem; line-height: 1.55; color: #334155; white-space: pre-line; }
 
-        /* Modal de Pagamento */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 100; justify-content: center; align-items: center; padding: 16px; }
+        /* Modal Checkout Mercado Pago */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px); z-index: 100; justify-content: center; align-items: center; padding: 16px;
+        }
         .modal-overlay.open { display: flex; }
-        .modal-card { background: #fff; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #64748b; }
-        .pix-box { text-align: center; padding: 12px 0; }
-        .pix-box img { width: 210px; height: 210px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 12px auto; display: block; }
-        .pix-code-input { font-size: 0.8rem; background: #f1f5f9; margin-bottom: 10px; }
-        .status-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-top: 8px; }
+        .modal-card {
+            background: #fff; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+            border-radius: 16px; padding: 26px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+        }
+        .modal-close {
+            position: absolute; top: 16px; right: 18px; background: #f1f5f9; border: none;
+            width: 30px; height: 30px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: #475569;
+        }
+        .modal-badge {
+            display: inline-block; background: #ecfdf5; color: #059669; font-size: 0.75rem;
+            font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
+        }
+        .pix-box { text-align: center; padding: 10px 0; }
+        .pix-box img { width: 210px; height: 210px; border: 1px solid #e2e8f0; border-radius: 12px; margin: 14px auto; display: block; padding: 6px; }
+        .pix-code-input { font-size: 0.78rem; background: #f8fafc; margin-bottom: 10px; font-family: monospace; }
+        .status-badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-top: 10px; }
 
         @media (max-width: 900px) {
             .mobile-tabs { display: flex; }
             .editor-panel, .preview-panel { width: 100%; display: none; }
             .editor-panel.active, .preview-panel.active { display: block; }
+            .editor-panel { padding: 16px; }
             .preview-panel { padding: 12px; }
+            .a4-wrapper { transform: none !important; height: auto !important; }
             .a4-page { width: 100%; min-height: auto; }
             .tpl-moderno { flex-direction: column; }
             .tpl-moderno .sidebar, .tpl-moderno .main { width: 100%; }
@@ -127,6 +289,7 @@
             header, .mobile-tabs, .editor-panel, .modal-overlay { display: none !important; }
             .workspace { display: block; overflow: visible; }
             .preview-panel { width: 100%; padding: 0; background: #fff; overflow: visible; display: block; }
+            .a4-wrapper { transform: none !important; height: auto !important; }
             .a4-page { box-shadow: none; width: 210mm; min-height: 297mm; margin: 0; }
             @page { size: A4; margin: 0; }
         }
@@ -135,89 +298,115 @@
 <body>
 
 <header>
-    <h1>📄 Gerador de Currículo Pro</h1>
+    <div class="brand">
+        <div class="brand-logo">CV</div>
+        <div class="brand-text">
+            <h1>CurrículoPro</h1>
+            <span>Gerador Profissional A4</span>
+        </div>
+    </div>
     <div class="header-actions">
-        <button class="btn btn-secondary" onclick="limparDados()">Limpar</button>
-        <button class="btn btn-primary" onclick="iniciarDownload()">Baixar PDF (R$ 14,90)</button>
+        <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
+        <button class="btn btn-primary" onclick="iniciarDownload()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Baixar PDF (R$ 14,90)
+        </button>
     </div>
 </header>
 
 <div class="mobile-tabs">
-    <button class="active" onclick="trocarAbaMobile('editor', this)">✏️ Editar Dados</button>
-    <button onclick="trocarAbaMobile('preview', this)">👁️ Visualizar A4</button>
+    <button class="active" onclick="trocarAbaMobile('editor', this)">✏️ Preencher Dados</button>
+    <button onclick="trocarAbaMobile('preview', this)">📄 Visualizar Currículo</button>
 </div>
 
 <div class="workspace">
     <!-- Painel Esquerdo: Formulário -->
     <div class="editor-panel active" id="editorPanel">
-        <div class="section-box">
-            <h2>🎨 Aparência e Modelo</h2>
+        <div class="section-card">
+            <div class="section-header">🎨 Design e Estilo</div>
             <div class="grid-2">
                 <div class="form-group">
-                    <label>Modelo do Currículo</label>
+                    <label>Modelo Visual</label>
                     <select id="modelo" onchange="atualizar()">
-                        <option value="moderno">Moderno (Barra Lateral)</option>
-                        <option value="classico">Clássico (Tradicional)</option>
-                        <option value="minimalista">Minimalista</option>
+                        <option value="moderno">Moderno Executivo</option>
+                        <option value="classico">Clássico Corporativo</option>
+                        <option value="minimalista">Minimalista Clean</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Cor Principal</label>
+                    <label>Cor de Destaque</label>
                     <div class="color-picker">
                         <div class="color-dot active" style="background:#1e3a8a" onclick="mudarCor('#1e3a8a', this)"></div>
                         <div class="color-dot" style="background:#065f46" onclick="mudarCor('#065f46', this)"></div>
-                        <div class="color-dot" style="background:#1e293b" onclick="mudarCor('#1e293b', this)"></div>
-                        <div class="color-dot" style="background:#7f1d1d" onclick="mudarCor('#7f1d1d', this)"></div>
+                        <div class="color-dot" style="background:#0f172a" onclick="mudarCor('#0f172a', this)"></div>
+                        <div class="color-dot" style="background:#881337" onclick="mudarCor('#881337', this)"></div>
                         <div class="color-dot" style="background:#4c1d95" onclick="mudarCor('#4c1d95', this)"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="section-box">
-            <h2>👤 Dados Pessoais</h2>
+        <div class="section-card">
+            <div class="section-header">👤 Dados Pessoais</div>
+            <div class="photo-upload-box">
+                <div class="photo-thumb" id="photoThumb">📷</div>
+                <div class="photo-controls">
+                    <label style="margin-bottom:2px;">Foto de Perfil (Opcional)</label>
+                    <input type="file" id="fotoInput" accept="image/*" style="padding:4px; font-size:0.8rem;" onchange="carregarFoto(event)">
+                    <p>Recomendado foto formal com fundo neutro. <a href="#" onclick="removerFoto(event)" style="color:#dc2626; text-decoration:none; font-weight:600;">Remover</a></p>
+                </div>
+            </div>
+
             <div class="grid-2">
                 <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João da Silva" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cargo Desejado</label><input id="cargo" placeholder="Ex: Analista Administrativo" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" placeholder="Ex: Analista Administrativo" oninput="atualizar()"></div>
                 <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="Ex: (11) 99999-9999" oninput="atualizar()"></div>
                 <div class="form-group"><label>E-mail</label><input id="email" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
                 <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
                 <div class="form-group"><label>LinkedIn / Portfólio</label><input id="linkedin" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
             </div>
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom:0;">
                 <label>Resumo Profissional</label>
-                <textarea id="resumo" placeholder="Ex: Profissional com experiência na área administrativa, foco em organização, atendimento ao cliente e resultados..." oninput="atualizar()"></textarea>
+                <textarea id="resumo" placeholder="Ex: Profissional dedicado com experiência na área administrativa, organização de rotinas, atendimento ao cliente e foco em resultados..." oninput="atualizar()"></textarea>
             </div>
         </div>
 
-        <div class="section-box">
-            <h2>💼 Experiência Profissional</h2>
+        <div class="section-card">
+            <div class="section-header">💼 Experiência Profissional</div>
             <div id="listaExperiencias"></div>
             <button class="btn btn-add" onclick="adicionarExperiencia()">+ Adicionar Experiência</button>
         </div>
 
-        <div class="section-box">
-            <h2>🎓 Formação Acadêmica</h2>
+        <div class="section-card">
+            <div class="section-header">🎓 Formação Acadêmica</div>
             <div id="listaFormacoes"></div>
             <button class="btn btn-add" onclick="adicionarFormacao()">+ Adicionar Formação</button>
         </div>
 
-        <div class="section-box">
-            <h2>⚡ Habilidades e Idiomas</h2>
+        <div class="section-card">
+            <div class="section-header">🏅 Cursos e Certificações</div>
+            <div id="listaCursos"></div>
+            <button class="btn btn-add" onclick="adicionarCurso()">+ Adicionar Curso</button>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">⚡ Habilidades e Idiomas</div>
             <div class="form-group">
                 <label>Habilidades (separadas por vírgula)</label>
-                <input id="habilidades" placeholder="Ex: Excel Avançado, Gestão de Equipes, Atendimento ao Cliente" oninput="atualizar()">
+                <input id="habilidades" placeholder="Ex: Pacote Office, Excel Avançado, Atendimento ao Cliente, Liderança" oninput="atualizar()">
             </div>
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom:0;">
                 <label>Idiomas (separados por vírgula)</label>
                 <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Intermediário)" oninput="atualizar()">
             </div>
         </div>
     </div>
 
-    <!-- Painel Direito: Pré-visualização A4 -->
+    <!-- Painel Direito: Pré-visualização A4 com Zoom Automático -->
     <div class="preview-panel" id="previewPanel">
-        <div class="a4-page" id="folhaA4"></div>
+        <div class="a4-wrapper" id="a4Wrapper">
+            <div class="a4-page" id="folhaA4"></div>
+        </div>
     </div>
 </div>
 
@@ -225,17 +414,18 @@
 <div class="modal-overlay" id="modalPagamento">
     <div class="modal-card">
         <button class="modal-close" onclick="fecharModal()">&times;</button>
-        <h3 style="margin-bottom: 6px; color: #0f172a;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.88rem; color: #475569; margin-bottom: 16px;">Pagamento único de <strong>R$ 14,90</strong> via Pix (liberação imediata) ou Cartão de Crédito.</p>
+        <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
+        <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 14,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
         <div id="areaPix" class="pix-box" style="display:none;">
-            <p style="font-weight: 600; color: #0f172a;">Escaneie o QR Code com o app do seu banco:</p>
+            <p style="font-weight: 600; color: #0f172a; font-size: 0.92rem;">Escaneie o QR Code no app do seu banco:</p>
             <img id="pixQrImg" src="" alt="QR Code Pix">
             <label style="text-align:left;">Ou copie o código Pix Copia e Cola:</label>
             <input id="pixCopiaCola" class="pix-code-input" readonly>
-            <button class="btn btn-secondary" style="width:100%;" onclick="copiarPix()">Copiar Código Pix</button>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="copiarPix()">Copiar Código Pix</button>
             <div><span class="status-badge">⏳ Aguardando confirmação do pagamento...</span></div>
         </div>
     </div>
@@ -250,6 +440,7 @@
     let estado = {
         modelo: 'moderno',
         cor: '#1e3a8a',
+        foto: '',
         nome: '',
         cargo: '',
         telefone: '',
@@ -259,12 +450,9 @@
         resumo: '',
         habilidades: '',
         idiomas: '',
-        experiencias: [
-            { cargo: '', empresa: '', periodo: '', descricao: '' }
-        ],
-        formacoes: [
-            { curso: '', instituicao: '', periodo: '' }
-        ]
+        experiencias: [{ cargo: '', empresa: '', periodo: '', descricao: '' }],
+        formacoes: [{ curso: '', instituicao: '', periodo: '' }],
+        cursos: []
     };
 
     let pagamentoAprovado = false;
@@ -272,7 +460,7 @@
     let brickController = null;
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_builder_data_v2');
+        const salvo = localStorage.getItem('cv_pro_saas_v1');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -287,8 +475,10 @@
         document.getElementById('habilidades').value = estado.habilidades;
         document.getElementById('idiomas').value = estado.idiomas;
         document.documentElement.style.setProperty('--primary', estado.cor);
+        atualizarThumbFoto();
         renderizarListasForm();
         renderizarPreview();
+        ajustarEscalaA4();
     }
 
     function atualizar() {
@@ -302,7 +492,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        localStorage.setItem('cv_builder_data_v2', JSON.stringify(estado));
+        try { localStorage.setItem('cv_pro_saas_v1', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -314,28 +504,73 @@
         atualizar();
     }
 
+    function carregarFoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const size = 260;
+                canvas.width = size; canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const minSide = Math.min(img.width, img.height);
+                const sx = (img.width - minSide) / 2;
+                const sy = (img.height - minSide) / 2;
+                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                estado.foto = canvas.toDataURL('image/jpeg', 0.85);
+                atualizarThumbFoto();
+                atualizar();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removerFoto(e) {
+        e.preventDefault();
+        estado.foto = '';
+        document.getElementById('fotoInput').value = '';
+        atualizarThumbFoto();
+        atualizar();
+    }
+
+    function atualizarThumbFoto() {
+        const thumb = document.getElementById('photoThumb');
+        thumb.innerHTML = estado.foto ? `<img src="${estado.foto}" alt="Foto">` : '📷';
+    }
+
     function renderizarListasForm() {
-        const expDiv = document.getElementById('listaExperiencias');
-        expDiv.innerHTML = estado.experiencias.map((exp, i) => `
+        document.getElementById('listaExperiencias').innerHTML = estado.experiencias.map((exp, i) => `
             <div class="item-card">
-                <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerExperiencia(${i})">Remover</button></div>
+                <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerItem('experiencias', ${i})">Remover</button></div>
                 <div class="grid-2">
                     <div class="form-group"><label>Cargo</label><input placeholder="Ex: Auxiliar Administrativo" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
                     <div class="form-group"><label>Empresa</label><input placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
                 </div>
                 <div class="form-group"><label>Período</label><input placeholder="Ex: Jan/2021 - Atual" value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
-                <div class="form-group"><label>Atividades</label><textarea placeholder="Ex: Atendimento ao público, organização de planilhas e emissão de notas..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
+                <div class="form-group" style="margin-bottom:0;"><label>Principais Atividades</label><textarea placeholder="Ex: Atendimento ao cliente, controle de planilhas e emissão de notas..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
             </div>
         `).join('');
 
-        const formDiv = document.getElementById('listaFormacoes');
-        formDiv.innerHTML = estado.formacoes.map((f, i) => `
+        document.getElementById('listaFormacoes').innerHTML = estado.formacoes.map((f, i) => `
             <div class="item-card">
-                <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerFormacao(${i})">Remover</button></div>
-                <div class="form-group"><label>Curso / Grau</label><input placeholder="Ex: Ensino Médio Completo ou Graduação em Administração" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
+                <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerItem('formacoes', ${i})">Remover</button></div>
+                <div class="form-group"><label>Curso / Escolaridade</label><input placeholder="Ex: Ensino Médio Completo ou Graduação em Administração" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
                 <div class="grid-2">
-                    <div class="form-group"><label>Instituição</label><input placeholder="Ex: Universidade / Escola" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
-                    <div class="form-group"><label>Período</label><input placeholder="Ex: 2019 - 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição</label><input placeholder="Ex: Escola / Universidade" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Período / Conclusão</label><input placeholder="Ex: Concluído em 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('listaCursos').innerHTML = estado.cursos.map((c, i) => `
+            <div class="item-card">
+                <div class="item-card-header"><span>Curso #${i+1}</span><button class="btn btn-danger" onclick="removerItem('cursos', ${i})">Remover</button></div>
+                <div class="grid-2">
+                    <div class="form-group" style="margin-bottom:0;"><label>Nome do Curso</label><input placeholder="Ex: Excel Avançado" value="${c.nome}" oninput="estado.cursos[${i}].nome=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição / Carga Horária</label><input placeholder="Ex: SENAI (40h)" value="${c.instituicao}" oninput="estado.cursos[${i}].instituicao=this.value;atualizar()"></div>
                 </div>
             </div>
         `).join('');
@@ -345,16 +580,16 @@
         estado.experiencias.push({ cargo: '', empresa: '', periodo: '', descricao: '' });
         renderizarListasForm(); atualizar();
     }
-    function removerExperiencia(i) {
-        estado.experiencias.splice(i, 1);
-        renderizarListasForm(); atualizar();
-    }
     function adicionarFormacao() {
         estado.formacoes.push({ curso: '', instituicao: '', periodo: '' });
         renderizarListasForm(); atualizar();
     }
-    function removerFormacao(i) {
-        estado.formacoes.splice(i, 1);
+    function adicionarCurso() {
+        estado.cursos.push({ nome: '', instituicao: '' });
+        renderizarListasForm(); atualizar();
+    }
+    function removerItem(lista, i) {
+        estado[lista].splice(i, 1);
         renderizarListasForm(); atualizar();
     }
 
@@ -362,12 +597,12 @@
         const folha = document.getElementById('folhaA4');
         const nomeExibir = estado.nome || 'Seu Nome Completo';
         const cargoExibir = estado.cargo || 'Seu Cargo / Objetivo Profissional';
+        const fotoHtml = estado.foto ? `<img src="${estado.foto}" class="cv-photo" alt="Foto">` : '';
 
         const skillsHtml = estado.habilidades.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
         const idiomasHtml = estado.idiomas.split(',').filter(s => s.trim()).map(s => `<div class="side-item">• ${s.trim()}</div>`).join('');
         
-        const expsPreenchidas = estado.experiencias.filter(e => e.cargo || e.empresa || e.periodo || e.descricao);
-        const expsHtml = expsPreenchidas.map(e => `
+        const expsHtml = estado.experiencias.filter(e => e.cargo || e.empresa || e.periodo || e.descricao).map(e => `
             <div class="cv-entry">
                 <div class="cv-entry-head"><span>${e.cargo}</span><span>${e.periodo}</span></div>
                 <div class="cv-entry-sub">${e.empresa}</div>
@@ -375,11 +610,16 @@
             </div>
         `).join('');
 
-        const formsPreenchidas = estado.formacoes.filter(f => f.curso || f.instituicao || f.periodo);
-        const formsHtml = formsPreenchidas.map(f => `
+        const formsHtml = estado.formacoes.filter(f => f.curso || f.instituicao || f.periodo).map(f => `
             <div class="cv-entry">
                 <div class="cv-entry-head"><span>${f.curso}</span><span>${f.periodo}</span></div>
                 <div class="cv-entry-sub">${f.instituicao}</div>
+            </div>
+        `).join('');
+
+        const cursosHtml = estado.cursos.filter(c => c.nome || c.instituicao).map(c => `
+            <div class="cv-entry" style="margin-bottom:8px;">
+                <div class="cv-entry-head"><span>${c.nome}</span><span style="font-weight:500; color:#475569;">${c.instituicao}</span></div>
             </div>
         `).join('');
 
@@ -387,6 +627,7 @@
             folha.innerHTML = `
                 <div class="tpl-moderno">
                     <div class="sidebar">
+                        ${fotoHtml}
                         <div class="name">${nomeExibir}</div>
                         <div class="role">${cargoExibir}</div>
                         ${(estado.telefone || estado.email || estado.cidade || estado.linkedin) ? '<div class="side-title">Contato</div>' : ''}
@@ -401,20 +642,25 @@
                         ${estado.resumo ? `<div class="main-title">Resumo Profissional</div><div class="cv-text">${estado.resumo}</div>` : ''}
                         ${expsHtml ? `<div class="main-title">Experiência Profissional</div>${expsHtml}` : ''}
                         ${formsHtml ? `<div class="main-title">Formação Acadêmica</div>${formsHtml}` : ''}
+                        ${cursosHtml ? `<div class="main-title">Cursos e Certificações</div>${cursosHtml}` : ''}
                     </div>
                 </div>`;
         } else if (estado.modelo === 'classico') {
             const contatos = [estado.cidade, estado.telefone, estado.email, estado.linkedin].filter(Boolean).join(' • ');
             folha.innerHTML = `
                 <div class="tpl-classico">
-                    <div class="header-center">
-                        <div class="name">${nomeExibir}</div>
-                        <div class="role">${cargoExibir}</div>
-                        <div class="contact-line">${contatos}</div>
+                    <div class="header-box ${estado.foto ? '' : 'centered'}">
+                        ${fotoHtml}
+                        <div>
+                            <div class="name">${nomeExibir}</div>
+                            <div class="role">${cargoExibir}</div>
+                            <div class="contact-line">${contatos}</div>
+                        </div>
                     </div>
                     ${estado.resumo ? `<div class="sec-title">Objetivo e Resumo</div><div class="cv-text">${estado.resumo}</div>` : ''}
                     ${expsHtml ? `<div class="sec-title">Experiência Profissional</div>${expsHtml}` : ''}
                     ${formsHtml ? `<div class="sec-title">Formação Acadêmica</div>${formsHtml}` : ''}
+                    ${cursosHtml ? `<div class="sec-title">Cursos e Certificações</div>${cursosHtml}` : ''}
                     ${skillsHtml ? `<div class="sec-title">Habilidades</div><div>${skillsHtml}</div>` : ''}
                     ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
                 </div>`;
@@ -423,18 +669,40 @@
             folha.innerHTML = `
                 <div class="tpl-minimalista">
                     <div class="top-bar">
-                        <div class="name">${nomeExibir}</div>
-                        <div class="role">${cargoExibir}</div>
-                        <div class="contact-line">${contatos}</div>
+                        <div>
+                            <div class="name">${nomeExibir}</div>
+                            <div class="role">${cargoExibir}</div>
+                            <div class="contact-line">${contatos}</div>
+                        </div>
+                        ${fotoHtml}
                     </div>
                     ${estado.resumo ? `<div class="sec-title">Perfil</div><div class="cv-text">${estado.resumo}</div>` : ''}
                     ${expsHtml ? `<div class="sec-title">Experiência</div>${expsHtml}` : ''}
                     ${formsHtml ? `<div class="sec-title">Educação</div>${formsHtml}` : ''}
+                    ${cursosHtml ? `<div class="sec-title">Cursos</div>${cursosHtml}` : ''}
                     ${skillsHtml ? `<div class="sec-title">Competências</div><div>${skillsHtml}</div>` : ''}
                     ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
                 </div>`;
         }
+        ajustarEscalaA4();
     }
+
+    function ajustarEscalaA4() {
+        const panel = document.getElementById('previewPanel');
+        const wrapper = document.getElementById('a4Wrapper');
+        const folha = document.getElementById('folhaA4');
+        if (window.innerWidth <= 900) {
+            wrapper.style.transform = 'none';
+            wrapper.style.height = 'auto';
+            return;
+        }
+        const larguraDisponivel = panel.clientWidth - 48;
+        const larguraA4 = 794; // 210mm em px
+        const escala = Math.min(1, larguraDisponivel / larguraA4);
+        wrapper.style.transform = `scale(${escala})`;
+        wrapper.style.height = (folha.offsetHeight * escala) + 'px';
+    }
+    window.addEventListener('resize', ajustarEscalaA4);
 
     function trocarAbaMobile(aba, btn) {
         document.querySelectorAll('.mobile-tabs button').forEach(b => b.classList.remove('active'));
@@ -445,7 +713,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_builder_data_v2');
+            localStorage.removeItem('cv_pro_saas_v1');
             location.reload();
         }
     }
