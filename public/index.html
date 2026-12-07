@@ -60,6 +60,8 @@
         .btn-primary:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
         .btn-blue { background: var(--accent-blue); color: #fff; padding: 9px 14px; font-size: 0.82rem; }
         .btn-blue:hover { background: #1d4ed8; }
+        .btn-dark { background: #1e293b; color: #fff; padding: 9px 14px; font-size: 0.82rem; }
+        .btn-dark:hover { background: #0f172a; }
         .btn-ghost { background: rgba(255,255,255,0.08); color: #e2e8f0; }
         .btn-ghost:hover { background: rgba(255,255,255,0.15); color: #fff; }
         .btn-danger { background: #fee2e2; color: #dc2626; padding: 5px 10px; font-size: 0.78rem; border-radius: 6px; }
@@ -357,32 +359,56 @@
     <!-- Painel Esquerdo: Formulário -->
     <div class="editor-panel active" id="editorPanel">
         
-        <!-- Ferramenta 1: Modelos Prontos e Adaptação à Vaga -->
+        <!-- Ferramenta 1: Modelos Prontos e Adaptação Universal para Qualquer Profissão -->
         <div class="section-card highlight-card">
             <div class="section-header">
-                <span>🎯 Adaptação Rápida para Vaga</span>
-                <span class="badge-new">Opcional</span>
+                <span>🎯 Adaptação Inteligente para Qualquer Vaga</span>
+                <span class="badge-new">Universal</span>
             </div>
             
             <div class="form-group">
-                <label>Preencher Resumo e Habilidades por Área (1 Clique)</label>
+                <label>1. Escolha uma Área Profissional (14 Categorias):</label>
                 <div class="flex-row">
                     <select id="presetArea">
-                        <option value="">Selecione uma área para preencher exemplo...</option>
-                        <option value="ajudante">Ajudante Geral / Logística / Estoque</option>
-                        <option value="vendas">Vendas / Atendimento ao Cliente / Caixa</option>
-                        <option value="admin">Auxiliar Administrativo / Escritório</option>
-                        <option value="limpeza">Limpeza / Conservação / Serviços Gerais</option>
-                        <option value="motorista">Motorista / Entregador</option>
-                        <option value="primeiro">Primeiro Emprego / Jovem Aprendiz</option>
+                        <option value="">Selecione uma área de atuação...</option>
+                        <optgroup label="Cargos Executivos, Gestão e Negócios">
+                            <option value="executivo">Executivo / Diretoria / Gerência Geral</option>
+                            <option value="financeiro">Financeiro / Contabilidade / Controladoria</option>
+                            <option value="admin">Administrativo / Escritório / RH</option>
+                            <option value="comercial">Comercial / Vendas / Atendimento</option>
+                        </optgroup>
+                        <optgroup label="Exatas, Engenharia, Ciência e Tecnologia">
+                            <option value="engenharia">Engenharia / Arquitetura / Projetos</option>
+                            <option value="cientista">Cientista / Pesquisa / Laboratório / P&D</option>
+                            <option value="tecnologia">Tecnologia da Informação / Desenvolvimento / Dados</option>
+                        </optgroup>
+                        <optgroup label="Saúde, Direito e Educação">
+                            <option value="medicina">Medicina / Enfermagem / Área da Saúde</option>
+                            <option value="juridico">Jurídico / Advocacia / Compliance</option>
+                            <option value="educacao">Educação / Professor / Pesquisa Acadêmica</option>
+                        </optgroup>
+                        <optgroup label="Operacional, Logística e Serviços">
+                            <option value="ajudante">Ajudante Geral / Logística / Estoque</option>
+                            <option value="motorista">Motorista / Transporte / Entregas</option>
+                            <option value="limpeza">Limpeza / Conservação / Manutenção</option>
+                            <option value="primeiro">Primeiro Emprego / Estágio / Jovem Aprendiz</option>
+                        </optgroup>
                     </select>
                     <button class="btn btn-blue" style="white-space:nowrap;" onclick="aplicarPresetArea()">Aplicar</button>
                 </div>
             </div>
 
+            <div class="form-group">
+                <label>2. Ou digite QUALQUER profissão específica para gerar texto sob medida:</label>
+                <div class="flex-row">
+                    <input id="cargoPersonalizado" placeholder="Ex: Engenheiro Civil, Médico, Cientista de Dados, Eletricista...">
+                    <button class="btn btn-dark" style="white-space:nowrap;" onclick="gerarPorCargoLivre()">Gerar Texto</button>
+                </div>
+            </div>
+
             <div class="form-group" style="margin-bottom:0;">
-                <label>Ou cole o texto do anúncio da vaga para extrair palavras-chave:</label>
-                <textarea id="textoVaga" style="min-height:64px;" placeholder="Cole aqui a descrição da vaga (ex: Buscamos profissional com experiência em organização de estoque, conferência de notas, trabalho em equipe...)"></textarea>
+                <label>3. Cole o anúncio da vaga para extrair requisitos e palavras-chave:</label>
+                <textarea id="textoVaga" style="min-height:60px;" placeholder="Cole aqui a descrição da vaga (ex: Buscamos profissional com experiência em gestão de projetos, liderança, Excel, normas técnicas...)"></textarea>
                 <button class="btn btn-add" style="background:#fff; border-color:#93c5fd; color:#1e40af;" onclick="extrairPalavrasVaga()">🔍 Identificar Requisitos da Vaga</button>
                 <div id="boxPalavrasVaga" class="kw-box"></div>
             </div>
@@ -428,15 +454,15 @@
 
             <div class="grid-2">
                 <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João da Silva" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" placeholder="Ex: Analista Administrativo" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" placeholder="Ex: Engenheiro de Produção / Gerente" oninput="atualizar()"></div>
                 <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="Ex: (11) 99999-9999" oninput="atualizar()"></div>
                 <div class="form-group"><label>E-mail</label><input id="email" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
                 <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
-                <div class="form-group"><label>LinkedIn / Portfólio</label><input id="linkedin" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
+                <div class="form-group"><label>LinkedIn / Lattes / Portfólio</label><input id="linkedin" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
             </div>
             <div class="form-group" style="margin-bottom:0;">
                 <label>Resumo Profissional</label>
-                <textarea id="resumo" placeholder="Ex: Profissional dedicado com experiência na área administrativa, organização de rotinas, atendimento ao cliente e foco em resultados..." oninput="atualizar()"></textarea>
+                <textarea id="resumo" placeholder="Ex: Profissional com sólida experiência na área, foco em resultados, liderança e melhoria contínua..." oninput="atualizar()"></textarea>
             </div>
         </div>
 
@@ -456,9 +482,9 @@
 
         <!-- Cursos e Certificações -->
         <div class="section-card">
-            <div class="section-header"><span>🏅 Cursos e Certificações</span></div>
+            <div class="section-header"><span>🏅 Cursos, Registros (CREA/CRM/OAB) e Certificações</span></div>
             <div id="listaCursos"></div>
-            <button class="btn btn-add" onclick="adicionarCurso()">+ Adicionar Curso</button>
+            <button class="btn btn-add" onclick="adicionarCurso()">+ Adicionar Curso ou Registro</button>
         </div>
 
         <!-- Habilidades e Idiomas -->
@@ -466,11 +492,11 @@
             <div class="section-header"><span>⚡ Habilidades e Idiomas</span></div>
             <div class="form-group">
                 <label>Habilidades (separadas por vírgula)</label>
-                <input id="habilidades" placeholder="Ex: Pacote Office, Excel Avançado, Atendimento ao Cliente, Liderança" oninput="atualizar()">
+                <input id="habilidades" placeholder="Ex: Gestão de Projetos, Excel Avançado, Liderança, Inglês Técnico" oninput="atualizar()">
             </div>
             <div class="form-group" style="margin-bottom:0;">
                 <label>Idiomas (separados por vírgula)</label>
-                <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Intermediário)" oninput="atualizar()">
+                <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Avançado)" oninput="atualizar()">
             </div>
         </div>
 
@@ -515,29 +541,71 @@
     const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
 
     const PRESETS_VAGAS = {
-        ajudante: {
-            cargo: 'Ajudante Geral / Auxiliar de Logística',
-            resumo: 'Profissional pontual, ágil e comprometido, com experiência em rotinas operacionais, carga e descarga, organização de estoque e apoio à equipe. Fácil adaptação a novos processos e foco em segurança e produtividade.',
-            habilidades: 'Organização de Estoque, Carga e Descarga, Conferência de Mercadorias, Trabalho em Equipe, Agilidade, Pontualidade',
-            atividade: 'Carga e descarga de mercadorias, separação de pedidos, organização do galpão/estoque e apoio geral nas rotinas operacionais.'
+        executivo: {
+            cargo: 'Gerente Executivo / Diretor de Operações',
+            resumo: 'Executivo sênior com sólida experiência em liderança estratégica, gestão de P&L, expansão de receitas e reestruturação de processos. Perfil analítico orientado a resultados, governança corporativa e desenvolvimento de equipes de alta performance.',
+            habilidades: 'Planejamento Estratégico, Gestão de P&L, Liderança Executiva, KPIs e OKRs, Governança Corporativa, Negociação B2B',
+            atividade: 'Liderança de equipes multidisciplinares, definição de metas estratégicas, gestão orçamentária e otimização de indicadores operacionais e financeiros.'
         },
-        vendas: {
-            cargo: 'Vendedor(a) / Operador(a) de Caixa e Atendimento',
-            resumo: 'Profissional comunicativo com foco em atendimento ao cliente, vendas, organização de loja e fechamento de caixa. Facilidade para identificar necessidades dos clientes e bater metas com cordialidade.',
-            habilidades: 'Atendimento ao Cliente, Técnicas de Vendas, Operação de Caixa, Organização de Loja, Boa Comunicação, Proatividade',
-            atividade: 'Atendimento direto ao público, apresentação de produtos, organização de vitrines/prateleiras e operação de caixa.'
+        engenharia: {
+            cargo: 'Engenheiro(a) / Coordenador(a) de Projetos',
+            resumo: 'Engenheiro com sólida vivência em planejamento, execução e controle de projetos, análise de viabilidade técnica, gestão de cronogramas e conformidade com normas técnicas e de segurança (NRs e ISO).',
+            habilidades: 'Gestão de Projetos, AutoCAD / SolidWorks, Normas Técnicas (ABNT/ISO), Controle de Qualidade, Orçamentos e Cronogramas, Segurança do Trabalho',
+            atividade: 'Elaboração e acompanhamento de projetos técnicos, gestão de fornecedores e equipes em campo, controle de custos e garantia dos padrões de qualidade.'
+        },
+        medicina: {
+            cargo: 'Médico(a) / Profissional da Saúde',
+            resumo: 'Profissional da área da saúde comprometido com atendimento humanizado, diagnóstico preciso e condutas baseadas em evidências científicas. Experiência em protocolos clínicos, trabalho em equipe multiprofissional e prontuário eletrônico.',
+            habilidades: 'Atendimento Clínico Humanizado, Protocolos Médicos, Prontuário Eletrônico, Gestão Hospitalar, Ética Profissional, Trabalho Multidisciplinar',
+            atividade: 'Atendimento ambulatorial e hospitalar, avaliação clínica, prescrição terapêutica, acompanhamento de evolução de pacientes e integração com equipe multidisciplinar.'
+        },
+        cientista: {
+            cargo: 'Cientista / Pesquisador(a) / Analista de P&D',
+            resumo: 'Pesquisador com sólida formação científica, experiência em delineamento experimental, análise estatística de dados, redação de artigos/relatórios técnicos e controle rigoroso de protocolos laboratoriais e boas práticas.',
+            habilidades: 'Metodologia Científica, Pesquisa e Desenvolvimento (P&D), Análise Estatística, Boas Práticas de Laboratório, Redação Científica, Gestão de Dados',
+            atividade: 'Condução de pesquisas e experimentos, coleta e análise crítica de dados, validação de metodologias e elaboração de relatórios científicos e técnicos.'
+        },
+        tecnologia: {
+            cargo: 'Especialista em Tecnologia / Desenvolvedor(a) / Dados',
+            resumo: 'Profissional de tecnologia focado em arquitetura de soluções escaláveis, desenvolvimento de software, automação de processos e análise de dados para tomada de decisão.',
+            habilidades: 'Desenvolvimento de Software, Banco de Dados SQL, APIs REST, Cloud Computing, Metodologias Ágeis (Scrum), Análise de Dados',
+            atividade: 'Desenvolvimento e manutenção de sistemas, integração de APIs, otimização de bancos de dados e entrega contínua em equipes ágeis.'
+        },
+        financeiro: {
+            cargo: 'Analista / Coordenador(a) Financeiro e Contábil',
+            resumo: 'Profissional da área financeira com domínio em fluxo de caixa, conciliação bancária, contabilidade gerencial, análise de custos e compliance fiscal, contribuindo para a previsibilidade e saúde financeira do negócio.',
+            habilidades: 'Fluxo de Caixa, Conciliação Bancária, Excel Avançado / Power BI, Análise de Custos, Planejamento Orçamentário, Legislação Fiscal',
+            atividade: 'Gestão de contas a pagar e receber, fechamento contábil, elaboração de DRE e relatórios gerenciais para diretoria.'
+        },
+        juridico: {
+            cargo: 'Advogado(a) / Analista Jurídico',
+            resumo: 'Profissional do Direito com experiência em consultoria preventiva, elaboração e revisão de contratos, acompanhamento processual e gestão de riscos corporativos com foco em segurança jurídica.',
+            habilidades: 'Elaboração de Contratos, Contencioso e Consultivo, Gestão de Riscos, LGPD e Compliance, Negociação e Acordos, Pesquisa Jurisprudencial',
+            atividade: 'Elaboração de peças e contratos, análise de riscos legais, condução de audiências e suporte jurídico estratégico às áreas internas.'
+        },
+        educacao: {
+            cargo: 'Professor(a) / Especialista em Educação',
+            resumo: 'Educador comprometido com metodologias ativas de aprendizagem, planejamento pedagógico estruturado e desenvolvimento integral dos alunos, promovendo engajamento e excelência acadêmica.',
+            habilidades: 'Planejamento Pedagógico, Metodologias Ativas, Didática e Oratória, Avaliação de Desempenho, Tecnologias Educacionais',
+            atividade: 'Preparação e ministração de aulas, elaboração de material didático, acompanhamento individual de alunos e participação em projetos pedagógicos.'
         },
         admin: {
-            cargo: 'Auxiliar Administrativo',
+            cargo: 'Auxiliar / Assistente Administrativo',
             resumo: 'Profissional organizado e detalhista, com experiência em rotinas administrativas, controle de planilhas, emissão de notas fiscais, atendimento telefônico e suporte aos setores internos.',
             habilidades: 'Pacote Office (Word e Excel), Organização de Documentos, Emissão de Notas Fiscais, Atendimento ao Cliente, Rotinas Administrativas',
             atividade: 'Controle de planilhas, arquivamento de documentos, atendimento a fornecedores e clientes, e suporte administrativo geral.'
         },
-        limpeza: {
-            cargo: 'Auxiliar de Limpeza / Serviços Gerais',
-            resumo: 'Profissional dedicado, discreto e responsável, com experiência em limpeza, higienização e conservação de ambientes comerciais, escritórios e áreas comuns, zelando pelo cumprimento de normas e prazos.',
-            habilidades: 'Limpeza e Conservação, Uso Correto de Produtos de Limpeza, Organização de Ambientes, Pontualidade, Comprometimento',
-            atividade: 'Limpeza e higienização de escritórios, banheiros, pátios e áreas comuns, reposição de materiais e conservação do ambiente.'
+        comercial: {
+            cargo: 'Consultor(a) Comercial / Vendas e Atendimento',
+            resumo: 'Profissional comunicativo com foco em prospecção, atendimento consultivo ao cliente, negociação e superação de metas comerciais, construindo relacionamentos duradouros.',
+            habilidades: 'Atendimento ao Cliente, Técnicas de Vendas, Negociação, CRM Comercial, Prospecção de Clientes, Foco em Metas',
+            atividade: 'Atendimento consultivo, apresentação de propostas comerciais, negociação de condições e pós-venda para fidelização de clientes.'
+        },
+        ajudante: {
+            cargo: 'Ajudante Geral / Auxiliar de Logística',
+            resumo: 'Profissional pontual, ágil e comprometido, com experiência em rotinas operacionais, carga e descarga, organização de estoque e apoio à equipe. Foco em segurança e produtividade.',
+            habilidades: 'Organização de Estoque, Carga e Descarga, Conferência de Mercadorias, Trabalho em Equipe, Agilidade, Pontualidade',
+            atividade: 'Carga e descarga de mercadorias, separação de pedidos, organização do galpão/estoque e apoio geral nas rotinas operacionais.'
         },
         motorista: {
             cargo: 'Motorista / Entregador',
@@ -545,9 +613,15 @@
             habilidades: 'Direção Defensiva, Conhecimento de Rotas e GPS, Conferência de Entregas, Pontualidade, Atendimento ao Cliente',
             atividade: 'Transporte e entrega de mercadorias conforme roteiro, conferência de notas fiscais no ato da entrega e zelo pelo veículo.'
         },
+        limpeza: {
+            cargo: 'Auxiliar de Limpeza / Serviços Gerais',
+            resumo: 'Profissional dedicado, discreto e responsável, com experiência em limpeza, higienização e conservação de ambientes comerciais, escritórios e áreas comuns, zelando pelo cumprimento de normas e prazos.',
+            habilidades: 'Limpeza e Conservação, Uso Correto de Produtos de Limpeza, Organização de Ambientes, Pontualidade, Comprometimento',
+            atividade: 'Limpeza e higienização de escritórios, banheiros, pátios e áreas comuns, reposição de materiais e conservação do ambiente.'
+        },
         primeiro: {
-            cargo: 'Jovem Aprendiz / Primeiro Emprego',
-            resumo: 'Jovem dedicado, comunicativo e com grande vontade de aprender e crescer profissionalmente. Facilidade com informática e trabalho em equipe, buscando oportunidade para contribuir com energia e responsabilidade.',
+            cargo: 'Jovem Aprendiz / Estagiário(a) / Primeiro Emprego',
+            resumo: 'Profissional em início de carreira dedicado, comunicativo e com grande capacidade de aprendizado. Facilidade com informática e trabalho em equipe, buscando oportunidade para contribuir com energia e responsabilidade.',
             habilidades: 'Informática Básica, Vontade de Aprender, Trabalho em Equipe, Boa Comunicação, Pontualidade, Organização',
             atividade: 'Apoio nas rotinas diárias do setor, atendimento, organização de arquivos e aprendizado contínuo das atividades da empresa.'
         }
@@ -582,10 +656,9 @@
             return;
         }
         const p = PRESETS_VAGAS[key];
-        if (!estado.cargo) {
-            estado.cargo = p.cargo;
-            document.getElementById('cargo').value = p.cargo;
-        }
+        estado.cargo = p.cargo;
+        document.getElementById('cargo').value = p.cargo;
+
         estado.resumo = p.resumo;
         document.getElementById('resumo').value = p.resumo;
 
@@ -594,6 +667,32 @@
 
         if (estado.experiencias.length > 0 && !estado.experiencias[0].descricao) {
             estado.experiencias[0].descricao = p.atividade;
+            renderizarListasForm();
+        }
+        atualizar();
+    }
+
+    function gerarPorCargoLivre() {
+        const cargoDigitado = document.getElementById('cargoPersonalizado').value.trim();
+        if (!cargoDigitado) {
+            alert('Digite o nome da profissão ou cargo desejado (ex: Engenheiro Civil, Médico, Cientista de Dados).');
+            return;
+        }
+
+        estado.cargo = cargoDigitado;
+        document.getElementById('cargo').value = cargoDigitado;
+
+        const resumoGerado = `Profissional qualificado com atuação como ${cargoDigitado}, focado em excelência técnica, resolução de problemas complexos e entrega de resultados consistentes. Experiência em planejamento, execução de projetos e trabalho colaborativo com foco em qualidade e melhoria contínua.`;
+        estado.resumo = resumoGerado;
+        document.getElementById('resumo').value = resumoGerado;
+
+        const habilidadesGeradas = `${cargoDigitado}, Gestão de Projetos, Análise Técnica, Resolução de Problemas, Trabalho em Equipe, Foco em Resultados`;
+        estado.habilidades = habilidadesGeradas;
+        document.getElementById('habilidades').value = habilidadesGeradas;
+
+        if (estado.experiencias.length > 0 && !estado.experiencias[0].descricao) {
+            estado.experiencias[0].cargo = cargoDigitado;
+            estado.experiencias[0].descricao = `Atuação direta nas atividades estratégicas e técnicas de ${cargoDigitado}, garantindo qualidade, cumprimento de prazos e conformidade com as melhores práticas da área.`;
             renderizarListasForm();
         }
         atualizar();
@@ -608,23 +707,28 @@
         }
 
         const dicionarioRequisitos = [
-            'Atendimento ao Cliente', 'Pacote Office', 'Excel', 'Word', 'Comunicação',
-            'Trabalho em Equipe', 'Organização', 'Proatividade', 'Proativo', 'Pontualidade',
-            'Liderança', 'Vendas', 'Negociação', 'Controle de Estoque', 'Carga e Descarga',
-            'Conferência de Notas', 'Nota Fiscal', 'Operação de Caixa', 'Limpeza e Conservação',
-            'Direção Defensiva', 'CNH', 'Informática', 'Rotinas Administrativas',
-            'Agilidade', 'Comprometimento', 'Resolução de Problemas', 'Foco em Resultados',
-            'Separacão de Pedidos', 'Empilhadeira', 'Logística', 'Telemarketing', 'Recepção'
+            'Gestão de Projetos', 'Liderança', 'Planejamento Estratégico', 'KPIs', 'OKRs',
+            'AutoCAD', 'SolidWorks', 'Normas Técnicas', 'ISO 9001', 'Segurança do Trabalho',
+            'Atendimento Clínico', 'Prontuário Eletrônico', 'Protocolos Médicos',
+            'Metodologia Científica', 'Pesquisa e Desenvolvimento', 'Análise Estatística', 'Laboratório',
+            'SQL', 'Python', 'Power BI', 'Cloud', 'Metodologias Ágeis', 'Scrum',
+            'Fluxo de Caixa', 'Conciliação Bancária', 'Contabilidade', 'Legislação Fiscal',
+            'Elaboração de Contratos', 'LGPD', 'Compliance',
+            'Atendimento ao Cliente', 'Pacote Office', 'Excel Avançado', 'Comunicação',
+            'Trabalho em Equipe', 'Organização', 'Proatividade', 'Pontualidade',
+            'Vendas', 'Negociação', 'Controle de Estoque', 'Carga e Descarga',
+            'Nota Fiscal', 'Operação de Caixa', 'Limpeza e Conservação',
+            'Direção Defensiva', 'CNH', 'Rotinas Administrativas', 'Inglês Técnico'
         ];
 
         const textoLower = texto.toLowerCase();
         const encontradas = dicionarioRequisitos.filter(req => textoLower.includes(req.toLowerCase()));
 
-        // Também captura palavras capitalizadas relevantes do texto
+        // Também captura palavras-chave relevantes do texto colado
         const palavrasExtras = texto.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]{4,}\b/g) || [];
-        const ignorar = ['Buscamos', 'Vaga', 'Empresa', 'Para', 'Com', 'Requisitos', 'Atividades', 'Benefícios', 'Horário', 'Salário', 'Local', 'Trabalho', 'Experiência', 'Ensino', 'Médio', 'Superior', 'Completo'];
+        const ignorar = ['Buscamos', 'Vaga', 'Empresa', 'Para', 'Com', 'Requisitos', 'Atividades', 'Benefícios', 'Horário', 'Salário', 'Local', 'Trabalho', 'Experiência', 'Ensino', 'Médio', 'Superior', 'Completo', 'Desejável', 'Diferencial'];
         palavrasExtras.forEach(p => {
-            if (!ignorar.includes(p) && !encontradas.some(e => e.toLowerCase() === p.toLowerCase()) && encontradas.length < 14) {
+            if (!ignorar.includes(p) && !encontradas.some(e => e.toLowerCase() === p.toLowerCase()) && encontradas.length < 16) {
                 encontradas.push(p);
             }
         });
@@ -654,7 +758,7 @@
     }
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_pro_saas_v3');
+        const salvo = localStorage.getItem('cv_pro_saas_v4');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -702,7 +806,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        try { localStorage.setItem('cv_pro_saas_v3', JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem('cv_pro_saas_v4', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -756,20 +860,20 @@
             <div class="item-card">
                 <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerItem('experiencias', ${i})">Remover</button></div>
                 <div class="grid-2">
-                    <div class="form-group"><label>Cargo</label><input placeholder="Ex: Auxiliar Administrativo" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
-                    <div class="form-group"><label>Empresa</label><input placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Cargo</label><input placeholder="Ex: Gerente de Projetos" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Empresa / Instituição</label><input placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
                 </div>
                 <div class="form-group"><label>Período</label><input placeholder="Ex: Jan/2021 - Atual" value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
-                <div class="form-group" style="margin-bottom:0;"><label>Principais Atividades</label><textarea placeholder="Ex: Atendimento ao cliente, controle de planilhas e emissão de notas..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
+                <div class="form-group" style="margin-bottom:0;"><label>Principais Atividades e Resultados</label><textarea placeholder="Ex: Liderança de equipe, gestão de projetos, otimização de processos..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
             </div>
         `).join('');
 
         document.getElementById('listaFormacoes').innerHTML = estado.formacoes.map((f, i) => `
             <div class="item-card">
                 <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerItem('formacoes', ${i})">Remover</button></div>
-                <div class="form-group"><label>Curso / Escolaridade</label><input placeholder="Ex: Ensino Médio Completo ou Graduação em Administração" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
+                <div class="form-group"><label>Curso / Titulação</label><input placeholder="Ex: Graduação em Engenharia / Mestrado / Ensino Médio" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
                 <div class="grid-2">
-                    <div class="form-group" style="margin-bottom:0;"><label>Instituição</label><input placeholder="Ex: Escola / Universidade" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição</label><input placeholder="Ex: Universidade / Escola" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
                     <div class="form-group" style="margin-bottom:0;"><label>Período / Conclusão</label><input placeholder="Ex: Concluído em 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
                 </div>
             </div>
@@ -777,10 +881,10 @@
 
         document.getElementById('listaCursos').innerHTML = estado.cursos.map((c, i) => `
             <div class="item-card">
-                <div class="item-card-header"><span>Curso #${i+1}</span><button class="btn btn-danger" onclick="removerItem('cursos', ${i})">Remover</button></div>
+                <div class="item-card-header"><span>Curso / Registro #${i+1}</span><button class="btn btn-danger" onclick="removerItem('cursos', ${i})">Remover</button></div>
                 <div class="grid-2">
-                    <div class="form-group" style="margin-bottom:0;"><label>Nome do Curso</label><input placeholder="Ex: Excel Avançado" value="${c.nome}" oninput="estado.cursos[${i}].nome=this.value;atualizar()"></div>
-                    <div class="form-group" style="margin-bottom:0;"><label>Instituição / Carga Horária</label><input placeholder="Ex: SENAI (40h)" value="${c.instituicao}" oninput="estado.cursos[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Curso / Certificação / Registro</label><input placeholder="Ex: CREA-SP / CRM / MBA / Excel Avançado" value="${c.nome}" oninput="estado.cursos[${i}].nome=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição / Nº Registro / Carga</label><input placeholder="Ex: FGV / Ativo / 40h" value="${c.instituicao}" oninput="estado.cursos[${i}].instituicao=this.value;atualizar()"></div>
                 </div>
             </div>
         `).join('');
@@ -923,7 +1027,7 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_pro_saas_v3');
+            localStorage.removeItem('cv_pro_saas_v4');
             location.reload();
         }
     }
