@@ -3,7 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CurrículoPro | Crie seu Currículo Profissional Adaptado à Vaga</title>
+    <title>Gerador de Currículo Online em PDF A4 | CurrículoPro</title>
+    <meta name="description" content="Crie seu currículo profissional pronto para imprimir ou enviar pelo WhatsApp em minutos. Modelos moderno, clássico e minimalista em formato A4 com corretor ortográfico e adaptação por vaga.">
+    <meta name="keywords" content="gerador de currículo, fazer currículo online, currículo pdf, modelo de currículo pronto, currículo profissional, criar currículo pelo celular, currículo simples">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://curriculo.jaraguahub.com.br/">
+
+    <!-- Visualização ao compartilhar no WhatsApp, Facebook e LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CurrículoPro | Crie seu Currículo Profissional em PDF A4">
+    <meta property="og:description" content="Monte seu currículo pelo celular ou computador em poucos minutos. Modelos prontos para todas as áreas, corretor ortográfico e download imediato em PDF.">
+    <meta property="og:url" content="https://curriculo.jaraguahub.com.br/">
+    <meta property="og:site_name" content="CurrículoPro">
+
+    <!-- Dados Estruturados para o Google (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CurrículoPro",
+      "url": "https://curriculo.jaraguahub.com.br/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Gerador online de currículos profissionais em formato PDF A4 com modelos prontos por área, adaptação à vaga e corretor ortográfico.",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.90",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
     <!-- Fontes Profissionais Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -515,8 +545,16 @@
             </div>
         </div>
 
-        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px 16px; font-size: 0.82rem; color: #065f46; line-height: 1.5;">
+        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 14px 16px; font-size: 0.82rem; color: #065f46; line-height: 1.5; margin-bottom: 18px;">
             <strong>✅ Pronto para enviar às empresas:</strong> Formato padrão A4 otimizado para impressão e envio por WhatsApp ou e-mail. Liberação imediata após o pagamento via Pix ou Cartão.
+        </div>
+
+        <!-- Seção Informativa / FAQ para SEO Orgânico no Google -->
+        <div class="section-card" style="background: #f8fafc; color: #475569; font-size: 0.8rem; line-height: 1.55;">
+            <h2 style="font-size: 0.92rem; color: #0f172a; margin-bottom: 8px;">Sobre o Gerador de Currículo Online CurrículoPro</h2>
+            <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn diretamente pelo celular ou computador.</p>
+            <p style="margin-bottom: 8px;"><strong>Modelos para todas as áreas:</strong> Escolha entre layout Moderno Executivo, Clássico Corporativo ou Minimalista Clean, com opção em preto e branco para economia de tinta ou cores executivas. Inclui sugestões prontas para primeiro emprego, administrativo, logística, vendas, engenharia, saúde, tecnologia e cargos executivos.</p>
+            <p style="margin-bottom: 0;"><strong>Revisão ortográfica integrada:</strong> Utilize o corretor automático antes de baixar seu currículo em PDF para evitar erros de digitação e acentuação.</p>
         </div>
     </div>
 
@@ -658,7 +696,6 @@
         if (!texto || typeof texto !== 'string') return texto;
         let resultado = texto;
 
-        // 1. Corrige palavras do dicionário preservando maiúscula inicial se houver
         Object.keys(DICIONARIO_CORRECOES).forEach(errada => {
             const certa = DICIONARIO_CORRECOES[errada];
             const regex = new RegExp(`\\b${errada}\\b`, 'gi');
@@ -670,10 +707,7 @@
             });
         });
 
-        // 2. Remove espaços duplos desnecessários
         resultado = resultado.replace(/ {2,}/g, ' ');
-
-        // 3. Garante letra maiúscula no início do texto e após ponto final
         resultado = resultado.replace(/(^\s*[a-záéíóúâêôãõç])|([.!?]\s+[a-záéíóúâêôãõç])/g, (m) => m.toUpperCase());
 
         return resultado;
@@ -700,7 +734,6 @@
             }
         });
 
-        // Capitaliza o nome próprio
         if (estado.nome) {
             const nomeFormatado = estado.nome.replace(/\b([a-záéíóúâêôãõç])([a-záéíóúâêôãõç]*)/gi, (m, p1, p2) => {
                 const lower = (p1 + p2).toLowerCase();
@@ -714,7 +747,6 @@
             }
         }
 
-        // Corrige experiências
         estado.experiencias.forEach(exp => {
             ['cargo', 'empresa', 'periodo', 'descricao'].forEach(k => {
                 const c = corrigirTextoString(exp[k]);
@@ -722,7 +754,6 @@
             });
         });
 
-        // Corrige formações
         estado.formacoes.forEach(f => {
             ['curso', 'instituicao', 'periodo'].forEach(k => {
                 const c = corrigirTextoString(f[k]);
@@ -730,7 +761,6 @@
             });
         });
 
-        // Corrige cursos
         estado.cursos.forEach(cItem => {
             ['nome', 'instituicao'].forEach(k => {
                 const c = corrigirTextoString(cItem[k]);
@@ -1245,7 +1275,6 @@
 
     // Fluxo de Pagamento Mercado Pago
     function iniciarDownload() {
-        // Roda correção automática silenciosa antes de gerar o PDF
         corrigirOrtografia(false);
 
         if (pagamentoAprovado) {
