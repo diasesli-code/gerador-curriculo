@@ -1,73 +1,73 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const { MercadoPagoConfig, Payment } = require('mercadopago');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-const client = new MercadoPagoConfig({ 
-    accessToken: process.env.MP_ACCESS_TOKEN 
+const client = new MercadoPagoConfig({
+    accessToken: process.env.MP_ACCESS_TOKEN || ''
 });
-const payment = new Payment(client);
-
-const pagamentosAprovados = new Set();
 
 app.post('/processar-pagamento', async (req, res) => {
     try {
-        const { formData } = req.body;
-        const response = await payment.create({
-            body: {
-                transaction_amount: 1.00,
-                description: 'Download Currículo Profissional PDF',
-                payment_method_id: formData.payment_method_id,
-                payer: {
-                    email: formData.payer.email,
-                    identification: formData.payer.identification
-                },
-                token: formData.token,
-                installments: formData.installments,
-                issuer_id: formData.issuer_id,
-                notification_url: 'https://curriculo.jaraguahub.com.br/webhook' 
-            }
-        });
-
-        if (response.status === 'approved') {
-            pagamentosAprovados.add(String(response.id));
+        if (!process.env.MP_ACCESS_TOKEN) {
+            console.error('ERRO: Variável MP_ACCESS_TOKEN não configurada no Easypanel.');
+            return res.status(500).json({ error: 'Token do Mercado Pago não configurado no servidor.' });
         }
+
+        const { formData } = req.body;
+        const payment = new Payment(client);
+
+        const body = {
+            transaction_amount: 9.90,
+            description: 'Currículo Profissional PDF',
+            payment_method_id: formData.payment_method_id,
+            payer: {
+                email: formData.payer?.email || 'cliente@email.com',
+                first_name: formData.payer?.first_name || 'Cliente',
+                last_name: formData.payer?.last_name || 'Curriculo',
+                ...(formData.payer?.identification && { identification: formData.payer.identification })
+            }
+        };
+
+        if (formData.token) {
+            body.token = formData.token;
+            body.installments = Number(formData.installments) || 1;
+            if (formData.issuer_id) body.issuer_id = formData.issuer_id;
+        }
+
+        const response = await payment.create({ body });
 
         res.json({
             id: response.id,
             status: response.status,
-            qr_code: response.point_of_interaction?.transaction_data?.qr_code,
-            qr_code_base64: response.point_of_interaction?.transaction_data?.qr_code_base64
+            qr_code: response.point_of_interaction?.transaction_data?.qr_code || null,
+            qr_code_base64: response.point_of_interaction?.transaction_data?.qr_code_base64 || null
         });
     } catch (error) {
-        console.error('Erro ao processar pagamento:', error);
-        res.status(500).json({ error: 'Erro ao processar pagamento' });
+        console.error('Erro detalhado Mercado Pago:', JSON.stringify(error, null, 2));
+        const motivo = error?.cause?.[0]?.description || error?.message || 'Erro ao processar pagamento';
+        res.status(400).json({ error: motivo });
     }
 });
 
-app.post('/webhook', async (req, res) => {
-    const { type, data } = req.body;
-    if (type === 'payment' && data?.id) {
-        try {
-            const info = await payment.get({ id: data.id });
-            if (info.status === 'approved') {
-                pagamentosAprovados.add(String(data.id));
-            }
-        } catch (err) {
-            console.error('Erro no webhook:', err);
-        }
+app.get('/verificar-pagamento/:id', async (req, res) => {
+    try {
+        const payment = new Payment(client);
+        const response = await payment.get({ id: req.params.id });
+        res.json({
+            status: response.status,
+            aprovado: response.status === 'approved'
+        });
+    } catch (error) {
+        res.status(500).json({ error: 'Erro ao verificar status' });
     }
-    res.sendStatus(200);
 });
 
-app.get('/verificar-pagamento/:id', (req, res) => {
-    const pago = pagamentosAprovados.has(String(req.params.id));
-    res.json({ aprovado: pago });
-});
 app.get('/robots.txt', (req, res) => {
     res.type('text/plain');
     res.send("User-agent: *\nAllow: /\nSitemap: https://curriculo.jaraguahub.com.br/sitemap.xml");
@@ -84,6 +84,7 @@ app.get('/sitemap.xml', (req, res) => {
   </url>
 </urlset>`);
 });
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
