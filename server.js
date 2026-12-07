@@ -19,7 +19,7 @@ app.post('/processar-pagamento', async (req, res) => {
         const { formData } = req.body;
         const response = await payment.create({
             body: {
-                transaction_amount: 14.90,
+                transaction_amount: 1.00,
                 description: 'Download Currículo Profissional PDF',
                 payment_method_id: formData.payment_method_id,
                 payer: {
