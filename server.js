@@ -85,6 +85,11 @@ app.get('/sitemap.xml', (req, res) => {
 </urlset>`);
 });
 
+app.get('/ads.txt', (req, res) => {
+    res.type('text/plain');
+    res.send("google.com, pub-8825698523285344, DIRECT, f08c47fec0942fa0");
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
