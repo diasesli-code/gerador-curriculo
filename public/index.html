@@ -36,28 +36,31 @@
             align-items: center;
             border-bottom: 1px solid #1e293b;
             z-index: 20;
+            gap: 10px;
         }
         .brand { display: flex; align-items: center; gap: 10px; }
         .brand-logo {
             background: linear-gradient(135deg, #3b82f6, #10b981);
             width: 34px; height: 34px; border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem;
+            font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; flex-shrink: 0;
         }
         .brand-text h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.3px; }
         .brand-text span { font-size: 0.75rem; color: #94a3b8; display: block; }
         
-        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
         .btn {
-            padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600;
-            cursor: pointer; font-size: 0.88rem; transition: all 0.2s ease;
-            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 14px; border: none; border-radius: 8px; font-weight: 600;
+            cursor: pointer; font-size: 0.85rem; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 6px;
         }
         .btn-primary {
             background: var(--accent-green); color: #fff;
             box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
         }
         .btn-primary:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+        .btn-spell { background: #3b82f6; color: #fff; }
+        .btn-spell:hover { background: #2563eb; }
         .btn-blue { background: var(--accent-blue); color: #fff; padding: 9px 14px; font-size: 0.82rem; }
         .btn-blue:hover { background: #1d4ed8; }
         .btn-dark { background: #1e293b; color: #fff; padding: 9px 14px; font-size: 0.82rem; }
@@ -164,6 +167,14 @@
             display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: #64748b;
         }
         .color-dot.active { transform: scale(1.15); box-shadow: 0 0 0 2px #0f172a; }
+
+        /* Toast de aviso do corretor */
+        .toast-msg {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 30px;
+            font-size: 0.85rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 200; display: none; border: 1px solid #334155;
+        }
 
         /* Escala Automática da Folha A4 na Tela */
         .a4-wrapper {
@@ -328,10 +339,13 @@
             .a4-page { width: 100%; min-height: auto; }
             .tpl-moderno { flex-direction: column; }
             .tpl-moderno .sidebar, .tpl-moderno .main { width: 100%; }
+            .brand-text span { display: none; }
         }
     </style>
 </head>
 <body>
+
+<div id="toastMsg" class="toast-msg"></div>
 
 <header>
     <div class="brand">
@@ -342,6 +356,7 @@
         </div>
     </div>
     <div class="header-actions">
+        <button class="btn btn-spell" onclick="corrigirOrtografia(true)" title="Corrige erros de digitação, acentos e letras maiúsculas">✨ Corrigir Ortografia</button>
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -401,14 +416,14 @@
             <div class="form-group">
                 <label>2. Ou digite QUALQUER profissão específica para gerar texto sob medida:</label>
                 <div class="flex-row">
-                    <input id="cargoPersonalizado" placeholder="Ex: Engenheiro Civil, Médico, Cientista de Dados, Eletricista...">
+                    <input id="cargoPersonalizado" lang="pt-BR" spellcheck="true" placeholder="Ex: Engenheiro Civil, Médico, Cientista de Dados, Eletricista...">
                     <button class="btn btn-dark" style="white-space:nowrap;" onclick="gerarPorCargoLivre()">Gerar Texto</button>
                 </div>
             </div>
 
             <div class="form-group" style="margin-bottom:0;">
                 <label>3. Cole o anúncio da vaga para extrair requisitos e palavras-chave:</label>
-                <textarea id="textoVaga" style="min-height:60px;" placeholder="Cole aqui a descrição da vaga (ex: Buscamos profissional com experiência em gestão de projetos, liderança, Excel, normas técnicas...)"></textarea>
+                <textarea id="textoVaga" lang="pt-BR" spellcheck="true" style="min-height:60px;" placeholder="Cole aqui a descrição da vaga (ex: Buscamos profissional com experiência em gestão de projetos, liderança, Excel, normas técnicas...)"></textarea>
                 <button class="btn btn-add" style="background:#fff; border-color:#93c5fd; color:#1e40af;" onclick="extrairPalavrasVaga()">🔍 Identificar Requisitos da Vaga</button>
                 <div id="boxPalavrasVaga" class="kw-box"></div>
             </div>
@@ -453,16 +468,16 @@
             </div>
 
             <div class="grid-2">
-                <div class="form-group"><label>Nome Completo</label><input id="nome" placeholder="Ex: João da Silva" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" placeholder="Ex: Engenheiro de Produção / Gerente" oninput="atualizar()"></div>
+                <div class="form-group"><label>Nome Completo</label><input id="nome" lang="pt-BR" spellcheck="true" placeholder="Ex: João da Silva" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" lang="pt-BR" spellcheck="true" placeholder="Ex: Engenheiro de Produção / Gerente" oninput="atualizar()"></div>
                 <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="Ex: (11) 99999-9999" oninput="atualizar()"></div>
-                <div class="form-group"><label>E-mail</label><input id="email" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
-                <div class="form-group"><label>LinkedIn / Lattes / Portfólio</label><input id="linkedin" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
+                <div class="form-group"><label>E-mail</label><input id="email" spellcheck="false" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
+                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" lang="pt-BR" spellcheck="true" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
+                <div class="form-group"><label>LinkedIn / Lattes / Portfólio</label><input id="linkedin" spellcheck="false" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-                <label>Resumo Profissional</label>
-                <textarea id="resumo" placeholder="Ex: Profissional com sólida experiência na área, foco em resultados, liderança e melhoria contínua..." oninput="atualizar()"></textarea>
+                <label>Resumo Profissional <span style="font-weight:400; color:#64748b;">(Corretor ortográfico ativo)</span></label>
+                <textarea id="resumo" lang="pt-BR" spellcheck="true" placeholder="Ex: Profissional com sólida experiência na área, foco em resultados, liderança e melhoria contínua..." oninput="atualizar()"></textarea>
             </div>
         </div>
 
@@ -492,11 +507,11 @@
             <div class="section-header"><span>⚡ Habilidades e Idiomas</span></div>
             <div class="form-group">
                 <label>Habilidades (separadas por vírgula)</label>
-                <input id="habilidades" placeholder="Ex: Gestão de Projetos, Excel Avançado, Liderança, Inglês Técnico" oninput="atualizar()">
+                <input id="habilidades" lang="pt-BR" spellcheck="true" placeholder="Ex: Gestão de Projetos, Excel Avançado, Liderança, Inglês Técnico" oninput="atualizar()">
             </div>
             <div class="form-group" style="margin-bottom:0;">
                 <label>Idiomas (separados por vírgula)</label>
-                <input id="idiomas" placeholder="Ex: Português (Nativo), Inglês (Avançado)" oninput="atualizar()">
+                <input id="idiomas" lang="pt-BR" spellcheck="true" placeholder="Ex: Português (Nativo), Inglês (Avançado)" oninput="atualizar()">
             </div>
         </div>
 
@@ -519,7 +534,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 9,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 1,00</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -539,6 +554,201 @@
     // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
     // =========================================================================
     const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+
+    // Dicionário de correção ortográfica automática em Português (focado em currículos)
+    const DICIONARIO_CORRECOES = {
+        'limpesa': 'limpeza',
+        'portugues': 'português',
+        'ingles': 'inglês',
+        'espanhol': 'espanhol',
+        'frances': 'francês',
+        'concluido': 'concluído',
+        'concluida': 'concluída',
+        'experiencia': 'experiência',
+        'experiencias': 'experiências',
+        'administracao': 'administração',
+        'administrativo': 'administrativo',
+        'escritorio': 'escritório',
+        'informatica': 'informática',
+        'logistica': 'logística',
+        'manutencao': 'manutenção',
+        'operacao': 'operação',
+        'operacoes': 'operações',
+        'producao': 'produção',
+        'organizacao': 'organização',
+        'comunicacao': 'comunicação',
+        'negociacao': 'negociação',
+        'gestao': 'gestão',
+        'analise': 'análise',
+        'tecnico': 'técnico',
+        'tecnica': 'técnica',
+        'tecnicas': 'técnicas',
+        'lideranca': 'liderança',
+        'responsavel': 'responsável',
+        'agil': 'ágil',
+        'medio': 'médio',
+        'basico': 'básico',
+        'intermediario': 'intermediário',
+        'avancado': 'avançado',
+        'graduacao': 'graduação',
+        'pos-graduacao': 'pós-graduação',
+        'especializacao': 'especialização',
+        'formacao': 'formação',
+        'academica': 'acadêmica',
+        'certificacao': 'certificação',
+        'certificacoes': 'certificações',
+        'area': 'área',
+        'areas': 'áreas',
+        'etica': 'ética',
+        'pratica': 'prática',
+        'praticas': 'práticas',
+        'publico': 'público',
+        'relatorio': 'relatório',
+        'relatorios': 'relatórios',
+        'orcamento': 'orçamento',
+        'orcamentos': 'orçamentos',
+        'conferencia': 'conferência',
+        'separacao': 'separação',
+        'expedicao': 'expedição',
+        'recepcao': 'recepção',
+        'higienizacao': 'higienização',
+        'conservacao': 'conservação',
+        'direcao': 'direção',
+        'prevencao': 'prevenção',
+        'manuseio': 'manuseio',
+        'solida': 'sólida',
+        'solido': 'sólido',
+        'excelencia': 'excelência',
+        'eficiencia': 'eficiência',
+        'proatividade': 'proatividade',
+        'auxilar': 'auxiliar',
+        'ajudate': 'ajudante',
+        'gerente': 'gerente',
+        'engenheiro': 'engenheiro',
+        'medico': 'médico',
+        'medica': 'médica',
+        'clinico': 'clínico',
+        'clinica': 'clínica',
+        'cientifico': 'científico',
+        'cientifica': 'científica',
+        'estatistica': 'estatística',
+        'juridico': 'jurídico',
+        'juridica': 'jurídica',
+        'contabil': 'contábil',
+        'conciliacao': 'conciliação',
+        'bancaria': 'bancária',
+        'orcamentario': 'orçamentário',
+        'legislacao': 'legislação',
+        'pedagogico': 'pedagógico',
+        'didatica': 'didática',
+        'avaliacao': 'avaliação',
+        'patio': 'pátio',
+        'horario': 'horário',
+        'salario': 'salário',
+        'beneficios': 'benefícios',
+        'exercicio': 'exercício',
+        'seriedade': 'seriedade',
+        'profissionalismo': 'profissionalismo',
+        'trabalhei a': 'trabalhei há',
+        'trabalho a': 'trabalho há',
+        'atuo a': 'atuo há'
+    };
+
+    function corrigirTextoString(texto) {
+        if (!texto || typeof texto !== 'string') return texto;
+        let resultado = texto;
+
+        // 1. Corrige palavras do dicionário preservando maiúscula inicial se houver
+        Object.keys(DICIONARIO_CORRECOES).forEach(errada => {
+            const certa = DICIONARIO_CORRECOES[errada];
+            const regex = new RegExp(`\\b${errada}\\b`, 'gi');
+            resultado = resultado.replace(regex, (match) => {
+                if (match[0] === match[0].toUpperCase()) {
+                    return certa.charAt(0).toUpperCase() + certa.slice(1);
+                }
+                return certa;
+            });
+        });
+
+        // 2. Remove espaços duplos desnecessários
+        resultado = resultado.replace(/ {2,}/g, ' ');
+
+        // 3. Garante letra maiúscula no início do texto e após ponto final
+        resultado = resultado.replace(/(^\s*[a-záéíóúâêôãõç])|([.!?]\s+[a-záéíóúâêôãõç])/g, (m) => m.toUpperCase());
+
+        return resultado;
+    }
+
+    function mostrarToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3200);
+    }
+
+    function corrigirOrtografia(exibirAviso = true) {
+        let houveAlteracao = false;
+
+        const camposSimples = ['cargo', 'cidade', 'resumo', 'habilidades', 'idiomas'];
+        camposSimples.forEach(campo => {
+            const original = estado[campo];
+            const corrigido = corrigirTextoString(original);
+            if (original !== corrigido) {
+                estado[campo] = corrigido;
+                document.getElementById(campo).value = corrigido;
+                houveAlteracao = true;
+            }
+        });
+
+        // Capitaliza o nome próprio
+        if (estado.nome) {
+            const nomeFormatado = estado.nome.replace(/\b([a-záéíóúâêôãõç])([a-záéíóúâêôãõç]*)/gi, (m, p1, p2) => {
+                const lower = (p1 + p2).toLowerCase();
+                if (['da', 'de', 'do', 'das', 'dos', 'e'].includes(lower)) return lower;
+                return p1.toUpperCase() + p2.toLowerCase();
+            });
+            if (nomeFormatado !== estado.nome) {
+                estado.nome = nomeFormatado;
+                document.getElementById('nome').value = nomeFormatado;
+                houveAlteracao = true;
+            }
+        }
+
+        // Corrige experiências
+        estado.experiencias.forEach(exp => {
+            ['cargo', 'empresa', 'periodo', 'descricao'].forEach(k => {
+                const c = corrigirTextoString(exp[k]);
+                if (c !== exp[k]) { exp[k] = c; houveAlteracao = true; }
+            });
+        });
+
+        // Corrige formações
+        estado.formacoes.forEach(f => {
+            ['curso', 'instituicao', 'periodo'].forEach(k => {
+                const c = corrigirTextoString(f[k]);
+                if (c !== f[k]) { f[k] = c; houveAlteracao = true; }
+            });
+        });
+
+        // Corrige cursos
+        estado.cursos.forEach(cItem => {
+            ['nome', 'instituicao'].forEach(k => {
+                const c = corrigirTextoString(cItem[k]);
+                if (c !== cItem[k]) { cItem[k] = c; houveAlteracao = true; }
+            });
+        });
+
+        renderizarListasForm();
+        atualizar();
+
+        if (exibirAviso) {
+            if (houveAlteracao) {
+                mostrarToast('✅ Ortografia, acentuação e maiúsculas corrigidas!');
+            } else {
+                mostrarToast('👍 Nenhum erro ortográfico encontrado no texto.');
+            }
+        }
+    }
 
     const PRESETS_VAGAS = {
         executivo: {
@@ -670,10 +880,11 @@
             renderizarListasForm();
         }
         atualizar();
+        mostrarToast('✅ Sugestão aplicada! Ajuste os detalhes se desejar.');
     }
 
     function gerarPorCargoLivre() {
-        const cargoDigitado = document.getElementById('cargoPersonalizado').value.trim();
+        const cargoDigitado = corrigirTextoString(document.getElementById('cargoPersonalizado').value.trim());
         if (!cargoDigitado) {
             alert('Digite o nome da profissão ou cargo desejado (ex: Engenheiro Civil, Médico, Cientista de Dados).');
             return;
@@ -696,6 +907,7 @@
             renderizarListasForm();
         }
         atualizar();
+        mostrarToast(`✅ Texto gerado para ${cargoDigitado}!`);
     }
 
     function extrairPalavrasVaga() {
@@ -724,7 +936,6 @@
         const textoLower = texto.toLowerCase();
         const encontradas = dicionarioRequisitos.filter(req => textoLower.includes(req.toLowerCase()));
 
-        // Também captura palavras-chave relevantes do texto colado
         const palavrasExtras = texto.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]{4,}\b/g) || [];
         const ignorar = ['Buscamos', 'Vaga', 'Empresa', 'Para', 'Com', 'Requisitos', 'Atividades', 'Benefícios', 'Horário', 'Salário', 'Local', 'Trabalho', 'Experiência', 'Ensino', 'Médio', 'Superior', 'Completo', 'Desejável', 'Diferencial'];
         palavrasExtras.forEach(p => {
@@ -758,7 +969,7 @@
     }
 
     function carregarSalvo() {
-        const salvo = localStorage.getItem('cv_pro_saas_v4');
+        const salvo = localStorage.getItem('cv_pro_saas_v5');
         if (salvo) {
             try { estado = { ...estado, ...JSON.parse(salvo) }; } catch(e) {}
         }
@@ -806,7 +1017,7 @@
         estado.resumo = document.getElementById('resumo').value;
         estado.habilidades = document.getElementById('habilidades').value;
         estado.idiomas = document.getElementById('idiomas').value;
-        try { localStorage.setItem('cv_pro_saas_v4', JSON.stringify(estado)); } catch(e) {}
+        try { localStorage.setItem('cv_pro_saas_v5', JSON.stringify(estado)); } catch(e) {}
         renderizarPreview();
     }
 
@@ -860,21 +1071,21 @@
             <div class="item-card">
                 <div class="item-card-header"><span>Experiência #${i+1}</span><button class="btn btn-danger" onclick="removerItem('experiencias', ${i})">Remover</button></div>
                 <div class="grid-2">
-                    <div class="form-group"><label>Cargo</label><input placeholder="Ex: Gerente de Projetos" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
-                    <div class="form-group"><label>Empresa / Instituição</label><input placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Cargo</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Gerente de Projetos" value="${exp.cargo}" oninput="estado.experiencias[${i}].cargo=this.value;atualizar()"></div>
+                    <div class="form-group"><label>Empresa / Instituição</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Empresa Exemplo Ltda" value="${exp.empresa}" oninput="estado.experiencias[${i}].empresa=this.value;atualizar()"></div>
                 </div>
-                <div class="form-group"><label>Período</label><input placeholder="Ex: Jan/2021 - Atual" value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
-                <div class="form-group" style="margin-bottom:0;"><label>Principais Atividades e Resultados</label><textarea placeholder="Ex: Liderança de equipe, gestão de projetos, otimização de processos..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
+                <div class="form-group"><label>Período</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Jan/2021 - Atual" value="${exp.periodo}" oninput="estado.experiencias[${i}].periodo=this.value;atualizar()"></div>
+                <div class="form-group" style="margin-bottom:0;"><label>Principais Atividades e Resultados</label><textarea lang="pt-BR" spellcheck="true" placeholder="Ex: Liderança de equipe, gestão de projetos, otimização de processos..." oninput="estado.experiencias[${i}].descricao=this.value;atualizar()">${exp.descricao}</textarea></div>
             </div>
         `).join('');
 
         document.getElementById('listaFormacoes').innerHTML = estado.formacoes.map((f, i) => `
             <div class="item-card">
                 <div class="item-card-header"><span>Formação #${i+1}</span><button class="btn btn-danger" onclick="removerItem('formacoes', ${i})">Remover</button></div>
-                <div class="form-group"><label>Curso / Titulação</label><input placeholder="Ex: Graduação em Engenharia / Mestrado / Ensino Médio" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
+                <div class="form-group"><label>Curso / Titulação</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Graduação em Engenharia / Mestrado / Ensino Médio" value="${f.curso}" oninput="estado.formacoes[${i}].curso=this.value;atualizar()"></div>
                 <div class="grid-2">
-                    <div class="form-group" style="margin-bottom:0;"><label>Instituição</label><input placeholder="Ex: Universidade / Escola" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
-                    <div class="form-group" style="margin-bottom:0;"><label>Período / Conclusão</label><input placeholder="Ex: Concluído em 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Universidade / Escola" value="${f.instituicao}" oninput="estado.formacoes[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Período / Conclusão</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: Concluído em 2023" value="${f.periodo}" oninput="estado.formacoes[${i}].periodo=this.value;atualizar()"></div>
                 </div>
             </div>
         `).join('');
@@ -883,8 +1094,8 @@
             <div class="item-card">
                 <div class="item-card-header"><span>Curso / Registro #${i+1}</span><button class="btn btn-danger" onclick="removerItem('cursos', ${i})">Remover</button></div>
                 <div class="grid-2">
-                    <div class="form-group" style="margin-bottom:0;"><label>Curso / Certificação / Registro</label><input placeholder="Ex: CREA-SP / CRM / MBA / Excel Avançado" value="${c.nome}" oninput="estado.cursos[${i}].nome=this.value;atualizar()"></div>
-                    <div class="form-group" style="margin-bottom:0;"><label>Instituição / Nº Registro / Carga</label><input placeholder="Ex: FGV / Ativo / 40h" value="${c.instituicao}" oninput="estado.cursos[${i}].instituicao=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Curso / Certificação / Registro</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: CREA-SP / CRM / MBA / Excel Avançado" value="${c.nome}" oninput="estado.cursos[${i}].nome=this.value;atualizar()"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Instituição / Nº Registro / Carga</label><input lang="pt-BR" spellcheck="true" placeholder="Ex: FGV / Ativo / 40h" value="${c.instituicao}" oninput="estado.cursos[${i}].instituicao=this.value;atualizar()"></div>
                 </div>
             </div>
         `).join('');
@@ -1027,13 +1238,16 @@
 
     function limparDados() {
         if (confirm('Deseja limpar todos os campos e começar um currículo em branco?')) {
-            localStorage.removeItem('cv_pro_saas_v4');
+            localStorage.removeItem('cv_pro_saas_v5');
             location.reload();
         }
     }
 
     // Fluxo de Pagamento Mercado Pago
     function iniciarDownload() {
+        // Roda correção automática silenciosa antes de gerar o PDF
+        corrigirOrtografia(false);
+
         if (pagamentoAprovado) {
             liberarPdf();
             return;
