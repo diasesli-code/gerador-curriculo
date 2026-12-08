@@ -3,22 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- COLE SUA META TAG DE VERIFICAÇÃO DO GOOGLE SEARCH CONSOLE ABAIXO -->
     <meta name="google-site-verification" content="p1a9-9P1tS7_auVH6XP1HOK_pnWiblVhjW6kgWyJsVQ" />
 
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8825698523285344" crossorigin="anonymous"></script>
     
     <title>Gerador de Currículo Online e Carta de Apresentação em PDF A4 | CurrículoPro</title>
-    <meta name="description" content="Crie seu currículo profissional e carta de apresentação prontos para imprimir ou enviar pelo WhatsApp em minutos. Modelos moderno, clássico e minimalista em formato A4 com corretor ortográfico.">
-    <meta name="keywords" content="gerador de currículo, fazer currículo online, currículo pdf, carta de apresentação pronta, modelo de currículo, currículo profissional, criar currículo pelo celular">
+    <meta name="description" content="Crie seu currículo profissional, carta de apresentação e mensagens prontas para WhatsApp e e-mail em PDF A4. Modelos moderno, clássico, minimalista e otimizado para ATS/Gupy.">
+    <meta name="keywords" content="gerador de currículo, fazer currículo online, currículo pdf, carta de apresentação pronta, modelo de currículo, currículo profissional, criar currículo pelo celular, currículo ats">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://curriculo.jaraguahub.com.br/">
 
     <!-- Visualização ao compartilhar no WhatsApp, Facebook e LinkedIn -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="CurrículoPro | Crie seu Currículo e Carta de Apresentação em PDF A4">
-    <meta property="og:description" content="Monte seu currículo e carta de apresentação pelo celular ou computador em poucos minutos. Modelos prontos para todas as áreas e download imediato em PDF.">
+    <meta property="og:description" content="Monte seu currículo, carta de apresentação e mensagens prontas para recrutadores pelo celular ou computador em minutos.">
     <meta property="og:url" content="https://curriculo.jaraguahub.com.br/">
     <meta property="og:site_name" content="CurrículoPro">
 
@@ -31,7 +30,7 @@
       "url": "https://curriculo.jaraguahub.com.br/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Gerador online de currículos profissionais e cartas de apresentação em formato PDF A4 com modelos prontos por área, adaptação à vaga e corretor ortográfico.",
+      "description": "Gerador online de currículos profissionais e cartas de apresentação em formato PDF A4 com modelos prontos por área, adaptação à vaga, layout ATS e corretor ortográfico.",
       "offers": {
         "@type": "Offer",
         "price": "4.90",
@@ -88,7 +87,7 @@
         .btn {
             padding: 9px 14px; border: none; border-radius: 8px; font-weight: 600;
             cursor: pointer; font-size: 0.85rem; transition: all 0.2s ease;
-            display: inline-flex; align-items: center; gap: 6px;
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
         }
         .btn-primary {
             background: var(--accent-green); color: #fff;
@@ -189,6 +188,19 @@
         .kw-chip:hover { background: #2563eb; color: #fff; }
         .kw-chip.added { background: #dcfce7; color: #166534; border-color: #86efac; }
 
+        /* Kit Mensagem WhatsApp / E-mail */
+        .kit-box {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+            padding: 12px; margin-top: 12px;
+        }
+        .kit-box-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 6px; font-size: 0.8rem; font-weight: 700; color: #0f172a;
+        }
+        .kit-textarea {
+            font-size: 0.82rem; min-height: 82px; background: #ffffff; color: #334155;
+        }
+
         /* Upload de Foto */
         .photo-upload-box {
             display: flex; align-items: center; gap: 14px; background: #f8fafc;
@@ -212,7 +224,7 @@
         }
         .color-dot.active { transform: scale(1.15); box-shadow: 0 0 0 2px #0f172a; }
 
-        /* Toast de aviso do corretor */
+        /* Toast de aviso */
         .toast-msg {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
             background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 30px;
@@ -330,6 +342,21 @@
         }
 
         /* =========================================================
+           MODELO 4: OTIMIZADO ATS (GUPY / LINKEDIN / TRIAGEM ROBÔ)
+           ========================================================= */
+        .tpl-ats { padding: 38px 46px; font-family: Arial, Helvetica, sans-serif; }
+        .tpl-ats .ats-header { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
+        .tpl-ats .name { font-size: 1.75rem; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.4px; }
+        .tpl-ats .role { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 3px 0 6px; }
+        .tpl-ats .contact-line { font-size: 0.85rem; color: #1e293b; }
+        .tpl-ats .sec-title {
+            font-size: 0.92rem; font-weight: 700; text-transform: uppercase; color: #0f172a;
+            background: #f1f5f9; padding: 5px 10px; border-left: 4px solid var(--primary);
+            margin: 18px 0 10px; letter-spacing: 0.6px;
+        }
+        .tpl-ats .ats-skills { font-size: 0.88rem; line-height: 1.6; color: #1e293b; }
+
+        /* =========================================================
            FOLHA 2: CARTA DE APRESENTAÇÃO PROFISSIONAL
            ========================================================= */
         .tpl-carta { padding: 48px 54px; display: flex; flex-direction: column; min-height: 296mm; }
@@ -369,12 +396,14 @@
         .a4-page.no-color .tpl-classico .sec-title,
         .a4-page.no-color .tpl-minimalista .role,
         .a4-page.no-color .tpl-minimalista .sec-title,
+        .a4-page.no-color .tpl-ats .role,
         .a4-page.no-color .tpl-carta .carta-nome {
             color: #0f172a !important;
             border-color: #0f172a !important;
         }
         .a4-page.no-color .tpl-classico .header-box,
         .a4-page.no-color .tpl-minimalista .top-bar,
+        .a4-page.no-color .tpl-ats .sec-title,
         .a4-page.no-color .tpl-carta .carta-header { border-color: #0f172a !important; }
         .a4-page.no-color .tpl-classico .skill-tag { border-color: #0f172a; color: #0f172a; }
 
@@ -390,7 +419,7 @@
         }
         .modal-overlay.open { display: flex; }
         .modal-card {
-            background: #fff; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+            background: #fff; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
             border-radius: 16px; padding: 26px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.45);
         }
         .modal-close {
@@ -432,10 +461,11 @@
         <div class="brand-logo">CV</div>
         <div class="brand-text">
             <h1>CurrículoPro</h1>
-            <span>Currículo + Carta A4</span>
+            <span>Currículo + Carta A4 + Kit RH</span>
         </div>
     </div>
     <div class="header-actions">
+        <a href="https://jaraguahub.com.br" class="btn btn-ghost">← Portal</a>
         <button class="btn btn-spell" onclick="corrigirOrtografia(true)" title="Corrige erros de digitação, acentos e letras maiúsculas">✨ Corrigir Ortografia</button>
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
         <button class="btn btn-primary" onclick="iniciarDownload()">
@@ -454,7 +484,7 @@
     <!-- Painel Esquerdo: Formulário -->
     <div class="editor-panel active" id="editorPanel">
         
-        <!-- Ferramenta 1: Modelos Prontos e Adaptação Universal para Qualquer Profissão -->
+        <!-- Ferramenta 1: Modelos Prontos e Adaptação Universal -->
         <div class="section-card highlight-card">
             <div class="section-header">
                 <span>🎯 Adaptação Inteligente para Qualquer Vaga</span>
@@ -519,6 +549,7 @@
                         <option value="moderno">Moderno Executivo</option>
                         <option value="classico">Clássico Corporativo</option>
                         <option value="minimalista">Minimalista Clean</option>
+                        <option value="ats">Otimizado ATS (Gupy / LinkedIn)</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -552,8 +583,15 @@
                 <div class="form-group"><label>Cargo ou Objetivo</label><input id="cargo" lang="pt-BR" spellcheck="true" placeholder="Ex: Engenheiro de Produção / Gerente" oninput="atualizar()"></div>
                 <div class="form-group"><label>Telefone / WhatsApp</label><input id="telefone" placeholder="Ex: (11) 99999-9999" oninput="atualizar()"></div>
                 <div class="form-group"><label>E-mail</label><input id="email" spellcheck="false" placeholder="Ex: joao@email.com" oninput="atualizar()"></div>
-                <div class="form-group"><label>Cidade / Estado</label><input id="cidade" lang="pt-BR" spellcheck="true" placeholder="Ex: São Paulo, SP" oninput="atualizar()"></div>
-                <div class="form-group"><label>LinkedIn / Lattes / Portfólio</label><input id="linkedin" spellcheck="false" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()"></div>
+                <div class="form-group">
+                    <label>CEP (Busca Bairro/Cidade)</label>
+                    <input id="cepBusca" placeholder="Ex: 01001-000" maxlength="9" oninput="buscarCepCurriculo()">
+                </div>
+                <div class="form-group"><label>Bairro / Cidade / Estado</label><input id="cidade" lang="pt-BR" spellcheck="true" placeholder="Ex: Centro, São Paulo - SP" oninput="atualizar()"></div>
+            </div>
+            <div class="form-group">
+                <label>LinkedIn / Lattes / Portfólio (Opcional)</label>
+                <input id="linkedin" spellcheck="false" placeholder="Ex: linkedin.com/in/joaosilva" oninput="atualizar()">
             </div>
             <div class="form-group" style="margin-bottom:0;">
                 <label>Resumo Profissional <span style="font-weight:400; color:#64748b;">(Corretor ortográfico ativo)</span></label>
@@ -595,14 +633,14 @@
             </div>
         </div>
 
-        <!-- Carta de Apresentação (2ª Folha A4 Opcional) -->
+        <!-- Carta de Apresentação + Kit Mensagens RH -->
         <div class="section-card carta-card">
             <div class="section-header">
-                <span>✉️ Carta de Apresentação (2ª Folha A4)</span>
-                <span class="badge-green">Opcional</span>
+                <span>✉️ Carta de Apresentação & Kit Envio RH</span>
+                <span class="badge-green">Bônus Incluso</span>
             </div>
             <p style="font-size: 0.8rem; color: #475569; margin-bottom: 12px; line-height: 1.45;">
-                Gere uma carta formal personalizada com seus dados para acompanhar o currículo na Gupy, LinkedIn ou e-mail para o RH. Sai junto no mesmo PDF!
+                Gere uma carta formal para acompanhar o currículo (2ª folha do PDF) e copie as mensagens prontas para enviar pelo WhatsApp ou e-mail do recrutador.
             </p>
             <div class="grid-2">
                 <div class="form-group">
@@ -614,12 +652,27 @@
                     <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="gerarCartaAutomatica()">✨ Gerar Carta Pronta</button>
                 </div>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
+            <div class="form-group">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                    <label style="margin:0;">Texto da Carta de Apresentação</label>
+                    <label style="margin:0;">Texto da Carta de Apresentação (2ª Folha A4)</label>
                     <a href="#" onclick="limparCarta(event)" style="font-size:0.76rem; color:#dc2626; text-decoration:none; font-weight:600;">Remover Carta</a>
                 </div>
-                <textarea id="cartaTexto" lang="pt-BR" spellcheck="true" style="min-height:130px;" placeholder="Clique em 'Gerar Carta Pronta' acima ou escreva sua mensagem de apresentação aqui. Se deixar em branco, o PDF sairá apenas com o currículo." oninput="atualizar()"></textarea>
+                <textarea id="cartaTexto" lang="pt-BR" spellcheck="true" style="min-height:120px;" placeholder="Clique em 'Gerar Carta Pronta' acima ou escreva sua mensagem de apresentação aqui. Se deixar em branco, o PDF sairá apenas com o currículo." oninput="atualizar()"></textarea>
+            </div>
+
+            <!-- Kit de Envio Rápido (WhatsApp e E-mail) -->
+            <div class="kit-box">
+                <div class="kit-box-header">
+                    <span>📱 Mensagem Pronta para WhatsApp do Recrutador</span>
+                    <button type="button" class="btn btn-blue" style="padding:4px 10px; font-size:0.75rem;" onclick="copiarTextoId('msgWhatsapp')">Copiar WhatsApp</button>
+                </div>
+                <textarea id="msgWhatsapp" class="kit-textarea" readonly></textarea>
+
+                <div class="kit-box-header" style="margin-top:10px;">
+                    <span>📧 Texto Pronto para E-mail de Candidatura</span>
+                    <button type="button" class="btn btn-dark" style="padding:4px 10px; font-size:0.75rem;" onclick="copiarTextoId('msgEmail')">Copiar E-mail</button>
+                </div>
+                <textarea id="msgEmail" class="kit-textarea" readonly></textarea>
             </div>
         </div>
 
@@ -630,8 +683,8 @@
         <!-- Seção Informativa / FAQ para SEO Orgânico e Aprovação AdSense -->
         <div class="section-card" style="background: #f8fafc; color: #475569; font-size: 0.8rem; line-height: 1.55;">
             <h2 style="font-size: 0.92rem; color: #0f172a; margin-bottom: 8px;">Sobre o Gerador de Currículo e Carta de Apresentação CurrículoPro</h2>
-            <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional e carta de apresentação em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn diretamente pelo celular ou computador.</p>
-            <p style="margin-bottom: 8px;"><strong>Modelos para todas as áreas:</strong> Escolha entre layout Moderno Executivo, Clássico Corporativo ou Minimalista Clean, com opção em preto e branco para economia de tinta ou cores executivas. Inclui sugestões prontas para primeiro emprego, administrativo, logística, vendas, engenharia, saúde, tecnologia e cargos executivos.</p>
+            <p style="margin-bottom: 8px;">O <strong>CurrículoPro</strong> permite criar um currículo profissional, carta de apresentação e mensagens prontas para recrutadores em formato <strong>PDF A4</strong> pronto para impressão ou envio digital pelo WhatsApp, e-mail, Gupy, Catho e LinkedIn.</p>
+            <p style="margin-bottom: 8px;"><strong>Modelos para todas as áreas:</strong> Escolha entre layout Moderno Executivo, Clássico Corporativo, Minimalista Clean ou Otimizado ATS, com opção em preto e branco para economia de tinta ou cores executivas.</p>
             <p style="margin-bottom: 0;"><strong>Revisão ortográfica integrada:</strong> Utilize o corretor automático antes de baixar seu currículo e carta em PDF para evitar erros de digitação e acentuação.</p>
         </div>
 
@@ -656,7 +709,7 @@
         <button class="modal-close" onclick="fecharModal()">&times;</button>
         <span class="modal-badge">🔒 Pagamento 100% Seguro</span>
         <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Liberar Download em PDF</h3>
-        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 4,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito.</p>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 16px;">Taxa única de <strong>R$ 4,90</strong>. Liberação imediata após a confirmação via Pix ou Cartão de Crédito (inclui Currículo A4 + Carta + Kit WhatsApp/E-mail).</p>
         
         <div id="paymentBrick_container"></div>
         
@@ -667,6 +720,31 @@
             <input id="pixCopiaCola" class="pix-code-input" readonly>
             <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="copiarPix()">Copiar Código Pix</button>
             <div><span class="status-badge">⏳ Aguardando confirmação do pagamento...</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Kit Pós-Download -->
+<div class="modal-overlay" id="modalKitPos">
+    <div class="modal-card" style="max-width:540px;">
+        <button class="modal-close" onclick="document.getElementById('modalKitPos').classList.remove('open')">&times;</button>
+        <span class="modal-badge">✅ PDF Liberado com Sucesso!</span>
+        <h3 style="margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif;">Seu Kit de Candidatura Está Pronto</h3>
+        <p style="font-size: 0.84rem; color: #475569; margin-bottom: 12px;">
+            Salve o PDF na janela de impressão e aproveite as mensagens prontas abaixo para enviar seu currículo aos recrutadores sem parecer texto genérico:
+        </p>
+        <div class="kit-box" style="margin-top:0;">
+            <div class="kit-box-header">
+                <span>📱 Enviar pelo WhatsApp</span>
+                <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:0.76rem;" onclick="copiarTextoId('posWhatsapp')">Copiar Texto</button>
+            </div>
+            <textarea id="posWhatsapp" class="kit-textarea" readonly></textarea>
+
+            <div class="kit-box-header" style="margin-top:12px;">
+                <span>📧 Enviar por E-mail</span>
+                <button type="button" class="btn btn-blue" style="padding:5px 10px; font-size:0.76rem;" onclick="copiarTextoId('posEmail')">Copiar Texto</button>
+            </div>
+            <textarea id="posEmail" class="kit-textarea" readonly></textarea>
         </div>
     </div>
 </div>
@@ -684,9 +762,6 @@
 </div>
 
 <script>
-    // =========================================================================
-    // COLE SUA PUBLIC KEY DO MERCADO PAGO ABAIXO:
-    // =========================================================================
     const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
 
     function abrirPrivacidade(e) {
@@ -694,108 +769,59 @@
         document.getElementById('modalPrivacidade').classList.add('open');
     }
 
-    // Dicionário de correção ortográfica automática em Português (focado em currículos)
+    // Busca automática de Bairro/Cidade por CEP (ViaCEP gratuito)
+    async function buscarCepCurriculo() {
+        const campo = document.getElementById('cepBusca');
+        let digits = campo.value.replace(/\D/g, '').slice(0, 8);
+        campo.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+        if (digits.length < 8) return;
+
+        try {
+            const resp = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+            const data = await resp.json();
+            if (!data.erro && data.localidade) {
+                const local = [data.bairro, `${data.localidade} - ${data.uf}`].filter(Boolean).join(', ');
+                document.getElementById('cidade').value = local;
+                atualizar();
+                mostrarToast(`📍 Localização preenchida: ${local}`);
+            }
+        } catch (e) {}
+    }
+
+    // Dicionário de correção ortográfica automática em Português
     const DICIONARIO_CORRECOES = {
-        'limpesa': 'limpeza',
-        'portugues': 'português',
-        'ingles': 'inglês',
-        'espanhol': 'espanhol',
-        'frances': 'francês',
-        'concluido': 'concluído',
-        'concluida': 'concluída',
-        'experiencia': 'experiência',
-        'experiencias': 'experiências',
-        'administracao': 'administração',
-        'administrativo': 'administrativo',
-        'escritorio': 'escritório',
-        'informatica': 'informática',
-        'logistica': 'logística',
-        'manutencao': 'manutenção',
-        'operacao': 'operação',
-        'operacoes': 'operações',
-        'producao': 'produção',
-        'organizacao': 'organização',
-        'comunicacao': 'comunicação',
-        'negociacao': 'negociação',
-        'gestao': 'gestão',
-        'analise': 'análise',
-        'tecnico': 'técnico',
-        'tecnica': 'técnica',
-        'tecnicas': 'técnicas',
-        'lideranca': 'liderança',
-        'responsavel': 'responsável',
-        'agil': 'ágil',
-        'medio': 'médio',
-        'basico': 'básico',
-        'intermediario': 'intermediário',
-        'avancado': 'avançado',
-        'graduacao': 'graduação',
-        'pos-graduacao': 'pós-graduação',
-        'especializacao': 'especialização',
-        'formacao': 'formação',
-        'academica': 'acadêmica',
-        'certificacao': 'certificação',
-        'certificacoes': 'certificações',
-        'area': 'área',
-        'areas': 'áreas',
-        'etica': 'ética',
-        'pratica': 'prática',
-        'praticas': 'práticas',
-        'publico': 'público',
-        'relatorio': 'relatório',
-        'relatorios': 'relatórios',
-        'orcamento': 'orçamento',
-        'orcamentos': 'orçamentos',
-        'conferencia': 'conferência',
-        'separacao': 'separação',
-        'expedicao': 'expedição',
-        'recepcao': 'recepção',
-        'higienizacao': 'higienização',
-        'conservacao': 'conservação',
-        'direcao': 'direção',
-        'prevencao': 'prevenção',
-        'manuseio': 'manuseio',
-        'solida': 'sólida',
-        'solido': 'sólido',
-        'excelencia': 'excelência',
-        'eficiencia': 'eficiência',
-        'proatividade': 'proatividade',
-        'auxilar': 'auxiliar',
-        'ajudate': 'ajudante',
-        'gerente': 'gerente',
-        'engenheiro': 'engenheiro',
-        'medico': 'médico',
-        'medica': 'médica',
-        'clinico': 'clínico',
-        'clinica': 'clínica',
-        'cientifico': 'científico',
-        'cientifica': 'científica',
-        'estatistica': 'estatística',
-        'juridico': 'jurídico',
-        'juridica': 'jurídica',
-        'contabil': 'contábil',
-        'conciliacao': 'conciliação',
-        'bancaria': 'bancária',
-        'orcamentario': 'orçamentário',
-        'legislacao': 'legislação',
-        'pedagogico': 'pedagógico',
-        'didatica': 'didática',
-        'avaliacao': 'avaliação',
-        'patio': 'pátio',
-        'horario': 'horário',
-        'salario': 'salário',
-        'beneficios': 'benefícios',
-        'exercicio': 'exercício',
-        'seriedade': 'seriedade',
-        'profissionalismo': 'profissionalismo',
-        'apresentacao': 'apresentação',
-        'disposicao': 'disposição',
-        'colaboracao': 'colaboração',
-        'contribuicao': 'contribuição',
-        'oportunidade': 'oportunidade',
-        'trabalhei a': 'trabalhei há',
-        'trabalho a': 'trabalho há',
-        'atuo a': 'atuo há'
+        'limpesa': 'limpeza', 'portugues': 'português', 'ingles': 'inglês',
+        'espanhol': 'espanhol', 'frances': 'francês', 'concluido': 'concluído',
+        'concluida': 'concluída', 'experiencia': 'experiência', 'experiencias': 'experiências',
+        'administracao': 'administração', 'administrativo': 'administrativo',
+        'escritorio': 'escritório', 'informatica': 'informática', 'logistica': 'logística',
+        'manutencao': 'manutenção', 'operacao': 'operação', 'operacoes': 'operações',
+        'producao': 'produção', 'organizacao': 'organização', 'comunicacao': 'comunicação',
+        'negociacao': 'negociação', 'gestao': 'gestão', 'analise': 'análise',
+        'tecnico': 'técnico', 'tecnica': 'técnica', 'tecnicas': 'técnicas',
+        'lideranca': 'liderança', 'responsavel': 'responsável', 'agil': 'ágil',
+        'medio': 'médio', 'basico': 'básico', 'intermediario': 'intermediário',
+        'avancado': 'avançado', 'graduacao': 'graduação', 'pos-graduacao': 'pós-graduação',
+        'especializacao': 'especialização', 'formacao': 'formação', 'academica': 'acadêmica',
+        'certificacao': 'certificação', 'certificacoes': 'certificações', 'area': 'área',
+        'areas': 'áreas', 'etica': 'ética', 'pratica': 'prática', 'praticas': 'práticas',
+        'publico': 'público', 'relatorio': 'relatório', 'relatorios': 'relatórios',
+        'orcamento': 'orçamento', 'orcamentos': 'orçamentos', 'conferencia': 'conferência',
+        'separacao': 'separação', 'expedicao': 'expedição', 'recepcao': 'recepção',
+        'higienizacao': 'higienização', 'conservacao': 'conservação', 'direcao': 'direção',
+        'prevencao': 'prevenção', 'solida': 'sólida', 'solido': 'sólido',
+        'excelencia': 'excelência', 'eficiencia': 'eficiência', 'auxilar': 'auxiliar',
+        'ajudate': 'ajudante', 'engenheiro': 'engenheiro', 'medico': 'médico',
+        'medica': 'médica', 'clinico': 'clínico', 'clinica': 'clínica',
+        'cientifico': 'científico', 'cientifica': 'científica', 'estatistica': 'estatística',
+        'juridico': 'jurídico', 'juridica': 'jurídica', 'contabil': 'contábil',
+        'conciliacao': 'conciliação', 'bancaria': 'bancária', 'orcamentario': 'orçamentário',
+        'legislacao': 'legislação', 'pedagogico': 'pedagógico', 'didatica': 'didática',
+        'avaliacao': 'avaliação', 'patio': 'pátio', 'horario': 'horário',
+        'salario': 'salário', 'beneficios': 'benefícios', 'exercicio': 'exercício',
+        'apresentacao': 'apresentação', 'disposicao': 'disposição', 'colaboracao': 'colaboração',
+        'contribuicao': 'contribuição', 'trabalhei a': 'trabalhei há',
+        'trabalho a': 'trabalho há', 'atuo a': 'atuo há'
     };
 
     function corrigirTextoString(texto) {
@@ -997,6 +1023,34 @@
     let intervaloVerificacao = null;
     let brickController = null;
 
+    function atualizarMensagensKit() {
+        const nomeCand = estado.nome.trim() || 'Seu Nome';
+        const cargoCand = estado.cargo.trim() || 'a vaga em aberto';
+        const empCand = estado.cartaEmpresa.trim() ? ` na ${estado.cartaEmpresa.trim()}` : '';
+        const telCand = estado.telefone.trim() ? ` | WhatsApp: ${estado.telefone.trim()}` : '';
+
+        const txtWpp = `Olá! Tudo bem? Meu nome é ${nomeCand} e estou enviando meu currículo em anexo para a oportunidade de ${cargoCand}${empCand}. Tenho disponibilidade imediata para entrevista e fico à disposição!`;
+        const txtEmail = `Assunto: Candidatura — ${cargoCand} | ${nomeCand}\n\nPrezados(as),\n\nSegue em anexo meu currículo atualizado para avaliação na oportunidade de ${cargoCand}${empCand}.\n\nColoco-me à disposição para conversar e detalhar minhas experiências.\n\nAtenciosamente,\n${nomeCand}${telCand}`;
+
+        const elWpp = document.getElementById('msgWhatsapp');
+        const elEmail = document.getElementById('msgEmail');
+        const posWpp = document.getElementById('posWhatsapp');
+        const posEmail = document.getElementById('posEmail');
+
+        if (elWpp) elWpp.value = txtWpp;
+        if (elEmail) elEmail.value = txtEmail;
+        if (posWpp) posWpp.value = txtWpp;
+        if (posEmail) posEmail.value = txtEmail;
+    }
+
+    function copiarTextoId(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.select();
+        document.execCommand('copy');
+        mostrarToast('📋 Mensagem copiada! Agora é só colar e enviar.');
+    }
+
     function gerarCartaAutomatica() {
         const cargoAlvo = estado.cargo || 'a oportunidade profissional em aberto';
         const empresaAlvo = estado.cartaEmpresa ? `na ${estado.cartaEmpresa}` : 'em sua equipe';
@@ -1153,6 +1207,7 @@
 
         atualizarThumbFoto();
         renderizarListasForm();
+        atualizarMensagensKit();
         renderizarPreview();
         ajustarEscalaA4();
     }
@@ -1182,6 +1237,7 @@
         estado.cartaEmpresa = document.getElementById('cartaEmpresa').value;
         estado.cartaTexto = document.getElementById('cartaTexto').value;
         try { localStorage.setItem('cv_pro_saas_v6', JSON.stringify(estado)); } catch(e) {}
+        atualizarMensagensKit();
         renderizarPreview();
     }
 
@@ -1289,7 +1345,8 @@
         const cargoExibir = estado.cargo || 'Seu Cargo / Objetivo Profissional';
         const fotoHtml = estado.foto ? `<img src="${estado.foto}" class="cv-photo" alt="Foto">` : '';
 
-        const skillsHtml = estado.habilidades.split(',').filter(s => s.trim()).map(s => `<span class="skill-tag">${s.trim()}</span>`).join('');
+        const skillsList = estado.habilidades.split(',').map(s => s.trim()).filter(Boolean);
+        const skillsHtml = skillsList.map(s => `<span class="skill-tag">${s}</span>`).join('');
         const idiomasHtml = estado.idiomas.split(',').filter(s => s.trim()).map(s => `<div class="side-item">• ${s.trim()}</div>`).join('');
         
         const expsHtml = estado.experiencias.filter(e => e.cargo || e.empresa || e.periodo || e.descricao).map(e => `
@@ -1352,6 +1409,22 @@
                     ${formsHtml ? `<div class="sec-title">Formação Acadêmica</div>${formsHtml}` : ''}
                     ${cursosHtml ? `<div class="sec-title">Cursos e Certificações</div>${cursosHtml}` : ''}
                     ${skillsHtml ? `<div class="sec-title">Habilidades</div><div>${skillsHtml}</div>` : ''}
+                    ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
+                </div>`;
+        } else if (estado.modelo === 'ats') {
+            const contatos = [estado.cidade, estado.telefone, estado.email, estado.linkedin].filter(Boolean).join('  |  ');
+            folha.innerHTML = `
+                <div class="tpl-ats">
+                    <div class="ats-header">
+                        <div class="name">${nomeExibir}</div>
+                        <div class="role">${cargoExibir}</div>
+                        <div class="contact-line">${contatos}</div>
+                    </div>
+                    ${estado.resumo ? `<div class="sec-title">Resumo Profissional</div><div class="cv-text">${estado.resumo}</div>` : ''}
+                    ${expsHtml ? `<div class="sec-title">Experiência Profissional</div>${expsHtml}` : ''}
+                    ${formsHtml ? `<div class="sec-title">Formação Acadêmica</div>${formsHtml}` : ''}
+                    ${cursosHtml ? `<div class="sec-title">Cursos e Certificações</div>${cursosHtml}` : ''}
+                    ${skillsList.length ? `<div class="sec-title">Competências Técnicas e Habilidades</div><div class="ats-skills">${skillsList.join(' • ')}</div>` : ''}
                     ${estado.idiomas ? `<div class="sec-title">Idiomas</div><div class="cv-text">${estado.idiomas}</div>` : ''}
                 </div>`;
         } else {
@@ -1424,7 +1497,7 @@
             return;
         }
         const larguraDisponivel = panel.clientWidth - 48;
-        const larguraA4 = 794; // 210mm em px
+        const larguraA4 = 794;
         const escala = Math.min(1, larguraDisponivel / larguraA4);
         const alturaTotal = folha.offsetHeight + (folhaCarta.style.display !== 'none' ? folhaCarta.offsetHeight + 24 : 0);
         wrapper.style.transform = `scale(${escala})`;
@@ -1545,6 +1618,8 @@
     function liberarPdf() {
         pagamentoAprovado = true;
         fecharModal();
+        atualizarMensagensKit();
+        document.getElementById('modalKitPos').classList.add('open');
 
         const folhaEl = document.getElementById('folhaA4');
         const folhaCartaEl = document.getElementById('folhaCartaA4');
