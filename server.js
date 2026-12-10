@@ -8,12 +8,31 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+const MODO_GRATUITO = process.env.MODO_GRATUITO === 'true';
+
 const client = new MercadoPagoConfig({
     accessToken: process.env.MP_ACCESS_TOKEN || ''
 });
 
+app.get('/api/config', (req, res) => {
+    res.json({
+        publicKey: process.env.MP_PUBLIC_KEY || 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13',
+        valor: MODO_GRATUITO ? 0 : 4.90,
+        modoGratuito: MODO_GRATUITO
+    });
+});
+
 app.post('/processar-pagamento', async (req, res) => {
     try {
+        if (MODO_GRATUITO) {
+            return res.json({
+                id: 'teste-gratuito-' + Date.now(),
+                status: 'approved',
+                qr_code: null,
+                qr_code_base64: null
+            });
+        }
+
         if (!process.env.MP_ACCESS_TOKEN) {
             console.error('ERRO: Variável MP_ACCESS_TOKEN não configurada no Easypanel.');
             return res.status(500).json({ error: 'Token do Mercado Pago não configurado no servidor.' });
@@ -57,6 +76,10 @@ app.post('/processar-pagamento', async (req, res) => {
 
 app.get('/verificar-pagamento/:id', async (req, res) => {
     try {
+        if (MODO_GRATUITO || String(req.params.id).startsWith('teste-gratuito')) {
+            return res.json({ status: 'approved', aprovado: true });
+        }
+
         const payment = new Payment(client);
         const response = await payment.get({ id: req.params.id });
         res.json({
@@ -92,5 +115,5 @@ app.get('/ads.txt', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
+    console.log(`Servidor rodando na porta ${PORT} | Modo Gratuito: ${MODO_GRATUITO}`);
 });
