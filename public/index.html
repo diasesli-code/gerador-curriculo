@@ -468,9 +468,9 @@
         <a href="https://jaraguahub.com.br" class="btn btn-ghost">← Portal</a>
         <button class="btn btn-spell" onclick="corrigirOrtografia(true)" title="Corrige erros de digitação, acentos e letras maiúsculas">✨ Corrigir Ortografia</button>
         <button class="btn btn-ghost" onclick="limparDados()">Limpar</button>
-        <button class="btn btn-primary" onclick="iniciarDownload()">
+        <button id="btnBaixarPdfTopo" class="btn btn-primary" onclick="iniciarDownload()">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Baixar PDF (R$ 4,90)
+            <span id="textoBtnDownload">Baixar PDF (R$ 4,90)</span>
         </button>
     </div>
 </header>
@@ -771,7 +771,25 @@
 </div>
 
 <script>
-    const MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    let MP_PUBLIC_KEY = 'APP_USR-03ceefa2-871a-423e-a82d-ed3e7eb96c13';
+    let modoGratuitoAtivo = false;
+
+    async function carregarConfigModoGratuito() {
+        try {
+            const res = await fetch('/api/config');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data.publicKey) MP_PUBLIC_KEY = data.publicKey;
+            modoGratuitoAtivo = Boolean(data.modoGratuito);
+
+            const spanTexto = document.getElementById('textoBtnDownload');
+            if (spanTexto) {
+                spanTexto.textContent = modoGratuitoAtivo
+                    ? 'Baixar PDF Grátis (Teste)'
+                    : 'Baixar PDF (R$ 4,90)';
+            }
+        } catch (e) {}
+    }
 
     function abrirPrivacidade(e) {
         e.preventDefault();
@@ -1528,11 +1546,13 @@
         }
     }
 
-    // Fluxo de Pagamento Mercado Pago
-    function iniciarDownload() {
+    // Fluxo de Pagamento Mercado Pago (com Máscara de Modo Gratuito)
+    async function iniciarDownload() {
         corrigirOrtografia(false);
 
-        if (pagamentoAprovado) {
+        await carregarConfigModoGratuito();
+
+        if (pagamentoAprovado || modoGratuitoAtivo) {
             liberarPdf();
             return;
         }
@@ -1698,6 +1718,7 @@
     }
 
     carregarSalvo();
+    carregarConfigModoGratuito();
 </script>
 </body>
 </html>
