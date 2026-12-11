@@ -7,6 +7,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Bloqueia o rastreamento da rota interna de pagamento pelo Google
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send("User-agent: *\nDisallow: /processar-pagamento");
+});
+
+const MODO_GRATUITO = process.env.MODO_GRATUITO === 'true';
 
 const MODO_GRATUITO = process.env.MODO_GRATUITO === 'true';
 
